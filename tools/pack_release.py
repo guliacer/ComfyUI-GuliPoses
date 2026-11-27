@@ -6,7 +6,7 @@
 
 排除规则（都是不该分发的）：`.git/`、`.workbuddy/`、`__pycache__/`、`*.pyc`、
 `userdata/`（老兜底目录）、`dist/`、`_release/`、`.tmp*`，以及**用户素材**——
-`poses|garment|faces/{custom,png}/` 里的图片、`meta.json`、`thumbs/`（那是别人的私有数据，
+`poses|garment|faces|shisei|anime_costume|charadb/{custom,png}/` 里的图片、`meta.json`、`thumbs/`，以及 `charadb/{downloads,user_images,user_thumbs}/`（用户私有素材，
 打进包里既没用又占体积）。该目录里的 README / 说明文件保留，那是给用户看的引导。
 
 用法：
@@ -49,8 +49,12 @@ def _version() -> str:
 
 
 def _is_user_material(rel: str, path: Path) -> bool:
-    """插件目录里的用户私有素材：<lib根>/custom|png/ 下的图、meta.json、thumbs/。"""
+    """排除可重建缩略图及 custom|png 下的用户素材，不排除内置原图。"""
     parts = rel.split("/")
+    if len(parts) >= 2 and parts[0] in LIB_ROOTS and parts[1] == "thumbs":
+        return True
+    if len(parts) >= 2 and parts[0] in LIB_ROOTS and parts[1] in {"downloads", "user_images", "user_thumbs"}:
+        return True
     if len(parts) < 3 or parts[0] not in LIB_ROOTS or parts[1] not in USER_DIRS:
         return False
     if "thumbs" in parts:

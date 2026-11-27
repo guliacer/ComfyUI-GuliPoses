@@ -6,17 +6,17 @@
 ## 一、项目与落位
 
 把白模（3D mannequin 线稿）姿态图库搬进画布，并扩展出平行图库：主节点 **GG 姿态库**（`GuliPosePicker`）、
-服装穿搭图库 **GG 服装库**（`GuliGarmentPicker`），两者同属分类 `GuliPoses`，节点内画廊选图、只输出一张图。
-后端以「库（lib）」抽象：`pose`=姿态库、`garment`=服装库；加库只需在 `pose_db.LIB_DIRS` 加一项 + 写一个 `GuliXxxPicker` 节点 + 对应的 `build_*_db.py`。
+服装穿搭 **GG 服装库**（`GuliGarmentPicker`）、深度图 **GG 深度库**（`GuliDepthPicker`）、历代服装 **GG 中国历代服装库**（`GuliShiseiPicker`）、在线图库 **GG 动漫服装库**（`GuliAnimeCostumePicker`）与 **GG 二次元服装库**（`GuliCharaDBPicker`）、**GG 二次元发型与五官库**（`GuliCharaDBHairPicker`）及 **GG 二次元动作库**（`GuliCharaDBPosePicker`），同属分类 `GuliPoses`，节点内画廊选图、只输出一张图。
+后端以「库（lib）」抽象：`pose`=姿态库、`garment`=服装库、`face`=脸模库、`depth`=深度图库、`shisei`=历代服装、`anime`=ギア动漫服装、`charadb`=CharaDB 服装、`charadb_hair`=发型与五官、`charadb_pose`=动作姿势；加库需在 `pose_db.LIB_DIRS` 加一项并写一个 `GuliXxxPicker` 节点；素材要求不同的库使用专用建库 / 导入工具。
 定位是**轻量、中文友好、零额外 Python 依赖**。
 
 | 位置 | 职责 |
 | --- | --- |
 | `__init__.py` | 插件入口，只导入映射并声明 `WEB_DIRECTORY`，**不写逻辑**（路由在 `api_routes` 导入时自注册） |
-| `nodes.py` | 两个节点（`GuliPosePicker` / `GuliGarmentPicker`）共用 `_pick` 取图；三种取图模式、`IS_CHANGED` 缓存策略、`ui.picked` 回传 |
-| `pose_db.py` | 多库（`LIB_DIRS`）索引缓存、候选池与回退链、视角解析、缺图回退；所有公开函数带 `lib` 参数，无参即 `pose`，加库不破旧节点 |
-| `api_routes.py` | 按库前缀隔离的只读 / 上传 / 删除路由（`/guliposes/*`、`/guligarments/*`、`/gulifaces/*`），全部带路径穿越防护；导入时按库自注册 |
-| `web/` | 前端扩展，文件名 `gg-<功能>.js`：姿态 `gg-pose-gallery.js`、服装 `gg-garment-gallery.js`、脸模 `gg-face-gallery.js`（同构，按节点名 / 路由参数化） |
+| `nodes.py` | 九个图库节点共用 `_pick` 取图；三种取图模式、`IS_CHANGED` 缓存策略、`ui.picked` 回传 |
+| `pose_db.py` | 多库（`LIB_DIRS`）索引缓存、候选池与回退链、视角解析、缺图回退；所有公开函数带 `lib` 参数，无参即 `pose`，并按编号映射 CharaDB 用户下载图 |
+| `api_routes.py` | 按库前缀隔离的只读 / 上传 / 删除路由（`/guliposes/*`、`/guligarments/*`、`/gulifaces/*`、`/gulidepths/*`、`/gulishisei/*`、`/gulianimecostumes/*`、`/gulicharadb/*`、`/gulicharadb-hair/*`、`/gulicharadb-pose/*`），全部带路径穿越防护；导入时按库自注册 |
+| `web/` | 前端扩展，文件名 `gg-<功能>.js`：姿态 `gg-pose-gallery.js`、服装 `gg-garment-gallery.js`、脸模 `gg-face-gallery.js`、深度 `gg-depth-gallery.js`、历代服装 `gg-shisei-gallery.js`、动漫服装 `gg-anime-costume-gallery.js`、CharaDB `gg-charadb-gallery.js`、发型/五官 `gg-charadb-hair-gallery.js`、动作 `gg-charadb-pose-gallery.js`（同构，各用独立节点名 / 路由前缀 / 防重复标记） |
 | `poses/img/` | 姿态库内置原图，1439 张 900×1200 **WebP**（约 104 MB），**随仓库分发** |
 | `poses/thumbs/` | 姿态库画廊缩略图，**不入库**——缺失时由 `pose_db.ensure_thumb()` 用原图现生成 |
 | `poses/index.json` | 姿态库索引，**随仓库分发**；`img` 字段记实际落盘的扩展名 |
@@ -26,10 +26,25 @@
 | `faces/img/` | 脸模库内置原图，默认 44 张 **WebP**，**随仓库分发**（与 `poses/` 平级，在插件根目录下） |
 | `faces/thumbs/` | 脸模库画廊缩略图，**不入库** |
 | `faces/index.json` | 脸模库索引（单角度），**随仓库分发** |
+| `shisei/img/` | Shisei 历代服装 227 张 CC0 WebP 原图，**随仓库分发**；所有 `thumbs/` 派生、不入库 |
+| `shisei/index.json` | 历代服装索引（57 套 / 10 系列 / 男装、女装），随仓库分发 |
+| `anime_costume/index.json` | ギア动漫服装 1320 条在线索引；原站图像不镜像进仓库 |
+| `charadb/index.json` | CharaDB 440 条中文服装索引；用户下载图自动匹配，插件本身不镜像图片 |
+| `data/charadb-aux-zh.json`、`tools/build_charadb_aux_db.py` | CharaDB 发型/五官及动作元数据快照、中文索引生成器，不包含图片 |
+| `charadb_hair/index.json` | 122 条发型/五官索引（6 分类），用户图片自动本地优先 |
+| `charadb_pose/index.json` | 246 组动作 / 281 张图片索引；35 组正侧面合并 |
+| `<user>/charadb_hair/{downloads,user_images,user_thumbs}/` | 发型/五官下载原件、中文副本与缩略图；全部仅用户本地保存 |
+| `<user>/charadb_pose/{downloads,user_images,user_thumbs}/` | 动作下载原件、带视角中文副本与缩略图；全部仅用户本地保存 |
+| CharaDB 本地导入规则 | 文件名末尾支持 1～4 位编号；整批无编号时按自然顺序从第 1 张适配；重复/越界/混合歧义图保留原名展示，不强行中文化 |
+| `<user>/charadb/downloads/` | 用户放置自己下载的 CharaDB 服装原图；按文件尾号自动关联 O001…O440，原件不移动 |
+| `<user>/charadb/user_images/` | 按索引中文分类 / 名称生成的用户本地副本；画廊和节点本地优先，发行包排除 |
+| `<user>/charadb/user_thumbs/` | 用户本地副本的派生缩略图，发行包排除 |
+| `anime_costume/NOTICE`、`charadb/NOTICE` | 远程图片来源、署名与上游使用条款 |
+| `user/default/guliposes/depth/{img,thumbs,index.json}` | 深度图用户素材与映射索引，中文文件名，**在插件外面，不随仓库/发行包分发** |
 | `faces/png/` | **用户放原始图（默认 PNG）的默认目录**，`auto_build` 自动转 `faces/img/*.webp` 并重建索引；原图**不入库**（只保留一份 README 说明） |
-| `user/default/guliposes/<lib>/custom/` | 用户各自导入的姿态 / 服装 / 脸模图（**在插件外面**，v1.2.2 起）；缩略图由插件生成在 `custom/thumbs/`，名称 / 分类 / 视角记在 `custom/meta.json` |
+| `user/default/guliposes/<lib>/custom/` | 用户各自导入的姿态 / 服装 / 脸模 / 深度图 / 历代服装 / 动漫服装 / CharaDB（**在插件外面**，v1.2.2 起）；缩略图由插件生成在 `custom/thumbs/`，名称 / 分类 / 视角记在 `custom/meta.json` |
 | `data/zh-dict.csv` | 日→中对照表，重建姿态索引时需要 |
-| `tools/` | `build_pose_db.py`（姿态）、`build_garment_db.py`（服装）、`build_face_db.py`（脸模，含 PNG→WebP 转换）建索引、`optimize_library.py` 转 WebP；`retag_garment.py`（按类型重排服装分类）+ `garment_classify.py`（归类规则）；`userdata.py`（用户素材查看/迁移/备份）、`upgrade.py`（升级保护 + 全量替换）、`pack_release.py`（打发行包）；`tools/verify/*.mjs` 无头验证 |
+| `tools/` | `build_pose_db.py`（姿态）、`build_garment_db.py`（服装）、`build_face_db.py`（脸模，含 PNG→WebP 转换）建索引、`optimize_library.py` 转 WebP；`retag_garment.py`（按类型重排服装分类）+ `garment_classify.py`（归类规则）；`userdata.py`（用户素材查看/迁移/备份）、`upgrade.py`（升级保护 + 全量替换）、`pack_release.py`（打发行包）；`tools/import_depth_db.py`（本机深度图校验、中文命名与姿态映射）；`build_shisei_db.py`、`build_anime_costume_db.py`、`build_charadb_db.py` 生成固定快照索引；`fetch_shisei_images.py` 仅抓取 Shisei CC0 清单图片；`tools/verify/*.mjs` 无头验证；`tools/verify/charadb-local-import.py` 隔离验证 CharaDB 本地导入 |
 
 - 节点 ID `GuliPosePicker` 稳定且唯一，改动会断旧工作流。
 - 显示名用**中文**，统一 `GG ` 前缀（与 GuliNodes 的 `GG 图像宽高` 等一致）。
@@ -57,28 +72,29 @@
 
 ### 多库架构（pose / garment …）
 
-后端把「白模参考图库」抽象成一个可实例化的**库（lib）**：`pose`=姿态库、`garment`=服装库。后续加脸模库也走同一套，不要为每库重写一遍。
+后端把姿态、穿搭和参考素材图库抽象成可实例化的**库（lib）**：`pose`、`garment`、`face`、`depth`、`shisei`、`anime`、`charadb`、`charadb_hair`、`charadb_pose` 共用同一查询、取图、自定义导入与节点机制；远程图库只保存索引，不镜像第三方原图。
 
 - **中心配置 `pose_db.LIB_DIRS`**：各库的 `index` / `img` / `thumb` / `custom` / `custom_thumb` / `custom_meta` / `angles` 全写在这里。加库第一步就是往这里加一项。
 - **所有查询函数带 `lib: str = "pose"` 形参**：`index` / `pool` / `find_pose` / `series_options` / `category_options` / `angle_choices` / `resolve` / `ensure_thumb` / 自定义读写全部如此，**无参即姿态库**，老节点签名零回归。每个库独立缓存（按 `lib` 分桶），互不污染。
-- **加库三步走**：①在 `LIB_DIRS` 加一项（`index`/`img`/`thumb`/`custom` 指到该库根目录——姿态在 `poses/`、服装在 `garment/`、脸模在 `faces/`，后两者与 `poses/` 平级，都在插件根目录下）；②写 `tools/build_<lib>_db.py` 生成 `<lib>/index.json` 并把原图平铺进 `<lib>/img/`（分类信息全写索引，不靠子目录分堆）；③加一个 `GuliXxxPicker` 节点，`INPUT_TYPES` 调 `pose_db.*("<lib>")`、`pick` 调 `_pick("<lib>", ...)`。节点 ID 稳定且唯一，不要改已有的 `GuliPosePicker` / `GuliGarmentPicker` / `GuliFacePicker`。
-- **路由按前缀隔离**：`register_lib(lib, prefix)` 注册 `/<prefix>/*`，姿态=`guliposes`、服装=`guligarments`、脸模=`gulifaces`；`_serve()` 始终把目标路径限制在对应 `img` / `custom` 目录内（路径穿越防护不能省）。导入时 `register()` 按库逐个注册，脱离 ComfyUI（`PromptServer.instance` 为空）时直接跳过、不影响单独 import。
-- **前端画廊同构**：`web/gg-<lib>-gallery.js` 用 `NODE_NAME` / 路由前缀 / `__<prefix>Apply` 三处参数化；单角度库（服装、脸模）`angles` 退化为 `[{key:"front",label:"正面"}]`，`applyVisibility()` 与视角按钮栏按「不生效不展示」自动隐藏「视角」控件。单角度库的 `angle_choices()` 只返回 `["正面"]`（**不**追加「随机视角」），`pick_angle()` 把「正面」映射回 `front`。
+- **加库三步走**：①在 `LIB_DIRS` 加一项（`index`/`img`/`thumb`/`custom` 指到该库根目录——姿态在 `poses/`，服装在 `garment/`，脸模在 `faces/`，Shisei 在 `shisei/`；这些本地库在插件根目录平级，远程库（anime / charadb*）只随包带索引、不带原图）；②写 `tools/build_<lib>_db.py` 生成 `<lib>/index.json` 并把原图平铺进 `<lib>/img/`（分类信息全写索引，不靠子目录分堆）；③加一个 `GuliXxxPicker` 节点，`INPUT_TYPES` 调 `pose_db.*("<lib>")`、`pick` 调 `_pick("<lib>", ...)`。节点 ID 稳定且唯一，不要改已有的 `GuliPosePicker` / `GuliGarmentPicker` / `GuliFacePicker`。
+- **路由按前缀隔离**：`register_lib(lib, prefix)` 注册 `/<prefix>/*`，姿态=`guliposes`、服装=`guligarments`、脸模=`gulifaces`、深度=`gulidepths`、历代服装=`gulishisei`、动漫服装=`gulianimecostumes`、CharaDB 服装=`gulicharadb`、发型/五官=`gulicharadb-hair`、动作=`gulicharadb-pose`；`_serve()` 始终把目标路径限制在对应 `img` / `custom` 目录内（路径穿越防护不能省）。导入时 `register()` 按库逐个注册，脱离 ComfyUI（`PromptServer.instance` 为空）时直接跳过、不影响单独 import。
+- **前端画廊同构**：`web/gg-<lib>-gallery.js` 用 `NODE_NAME` / 路由前缀 / `__<prefix>Apply` 三处参数化；深度图库与姿态库一样是五视角；单角度库（服装、脸模、动漫服装、CharaDB 服装与发型/五官）`angles` 退化为 `[{key:"front",label:"正面"}]`，`applyVisibility()` 与视角按钮栏按「不生效不展示」自动隐藏「视角」控件。单角度库的 `angle_choices()` 只返回 `["正面"]`（**不**追加「随机视角」），`pick_angle()` 把「正面」映射回 `front`。
 - **索引 schema 与姿态库一致**：`angles`、`series`(key/name/nameJp/short/count)、`poses`(no/series/code/cat/name/nameJp/angles/label)。服装额外带 `keywords`（英文关键词，供画廊搜索）与 `season`（原季节：春/夏/秋/冬/内衣/派对/泳装/性感）；脸模 `cat` 统一为 `脸模`；姿态没有 `keywords`。
 - **服装库的系列 = 穿搭类型，不是季节**：`dress`/`skirt`/`pants`/`top`/`innerwear`/`swimwear` 六类，`cat` 是二级细分（迷你 / 中长 / 百褶 / 牛仔 / 阔腿 / 连体 / 套装…），规则在 `tools/garment_classify.py`（只看主件；外套与配饰不参与一级判定；`LNG-` 前缀强制归内衣，因为里面的 `shorts` 是睡裤）。改规则后跑 `tools/retag_garment.py`（默认预演、`--apply` 落盘并备份），不要手改 1400 条 `cat`。`build_garment_db.py` 调同一模块，重建不会退回季节分法。
 - **关键词漏了主件的个例走 `OVERRIDES`，不要放宽规则**：这 14 套的源关键词只写了材质和配饰（`satin gloves heels`、`grey pleated loafers bag`），逐张看图确认后钉在 `garment_classify.py` 的 `OVERRIDES` 里（6 套缎面及地礼服 → 连衣裙·长款，8 套阔腿/直筒/连体裤 → 裤装）。**不要**为它们把 `pleated`、`satin` 加进裙装判定——`pleated` 多数场合指裤褶，放宽会把普通长裤吸进半身裙。
 - **`label` 格式是 `<cat> <code>`**（如 `半身裙·迷你 SPR-0001`），它是节点参数值，改格式等于让旧工作流的选中项失效；需要改时同步在条目里留 `labelOld`。`find_pose()` 还有第三层兜底：从任意 label 里抠编号（`SPR-0001`）按 `code` 回查，改名改过不止一轮时中间那版名字两头都对不上（`labelOld` 只留最早一版），靠编号仍能找回。
 - **原始图自动转换**：`pose_db.auto_build(lib)` 扫描 `<lib>/png/`（`RAW_SUBDIR`，默认放原始图的目录；也兼容库根目录与 `img/`），把非 WebP 原始图（默认 PNG）转成 WebP（`WEBP_QUALITY=95`、`WEBP_METHOD=4`、保持原尺寸），再以 `img/*.webp` 重建索引。`index(lib)` 每次先做两道检查：`_raw_pending()`（png/ 里有新图或更新的图）与 `_img_pending()`（img/ 里的 WebP 被增删），命中就重建，所以「丢图即用、删图即消失」，都不用跑脚本。`tools/build_face_db.py` 是手动入口（`--clean` 转换后删原始 PNG）；`pose_db.raw_dir(lib)` 返回该目录，供报错信息引用。
-- **`imgSig` 保护**：`auto_build` 在索引里写 `imgSig = [img/ 的 WebP 数, 最新 mtime_ns]`，`_img_pending()` 只对带该字段的索引生效。姿态库/服装库的手工索引没有这个字段 → 永不自动重建，人工整理的元数据不会被覆盖。新增库若也用 `auto_build`，这条自动生效。
+- **`imgSig` 保护**：`auto_build` 在索引里写 `imgSig = [img/ 的 WebP 数, 最新 mtime_ns]`，`_img_pending()` 只对带该字段的索引生效。姿态库/服装库的手工索引没有这个字段 → 永不自动重建，人工整理的元数据不会被覆盖。新增库若也用 `auto_build`，这条自动生效。远程图库的原图令牌、HTTPS host、扩展名与 path 必须各自固定 allowlist；远程加载不可跟随重定向。浏览器 `<img>` 使用 `no-referrer`，不得向来源站泄露本地画布地址。Windows 的 Python TLS 回退必须使用系统 Schannel 且保持证书校验，不能关闭验证。
 - **用户素材一律在插件外面，这条界线不能破**：内置素材（`img/`、`thumbs/`、`index.json`）随仓库分发，被升级覆盖是预期行为；用户自己放的东西（导入的图、原始图）必须在 `ComfyUI/user/default/guliposes/<lib>/{custom,png}/`。代码里访问这两个目录**只能**通过 `custom_dir(lib)` / `raw_dir(lib)`，不要拼 `NODE_DIR / "custom"`——插件升级有 `git pull`、删文件夹重新解压、管理器覆盖三条路，后两条会整目录替换。
 - **老位置迁移只复制、不删源**：`migrate_legacy_userdata()` 默认 `move=False`，且只搬图片与 `meta.json`（`README` 之类说明文件不搬，新位置有自己的一份，搬过去会把新版说明覆盖成旧的）。`ensure_userdata()` 在 `__init__.py` 里调一次，失败只打日志、不影响节点。
 - **`meta.json` 只能合并、不能覆盖**：新老位置的 meta 各有记录，直接 `copy2` 会把对方的显示名 / 分类 / 视角抹掉——图还在但全变成文件名 + 正面，等于用户自定义内容失效。走 `_merge_meta_file()`，并集里新位置优先。
 - **收件箱结算规则**：两个位置（插件内 `inbox/` 与 `USER_DATA_ROOT/inbox/`）都扫；只搬图片（`IMAGE_EXTS`）和 `.zip`，**非图片文件（readme、txt、psd）一个都不删**；搬完删源、清空壳目录，`inbox/` 根目录本身保留当入口。单张超过 `MAX_INBOX_FILE`、zip 超过 `MAX_ZIP_ENTRIES` 的一律跳过并打日志，别让一个几百 MB 的包把启动卡住。
-- **视角靠文件名后缀推断**（`_split_angle`）：`front/side/high/low/diag` 与中文「正面/侧面/俯视/仰视/斜侧」，分隔符 `_ - 空格 ·`。单角度库（服装 / 脸模）没有 side 这些角度，但**后缀照样要剥**，只是角度按正面——不剥会在显示名里留个没用的 `_side`。
+- **深度图按原站编号映射**：`tools/import_depth_db.py` 按上游图库 D 清单的系列顺序（`full_sexy` → `full_single` → `upper80v2` → `pair60`）及 `poses/index.json` 的姿态 / 视角顺序，将连续编号文件复制到用户数据目录并命名为「系列_编号_动作_视角」；不能直接沿用本地 index 的系列排列。源文件不改，严格校验重复、缺号和解码失败；映射库不启用 `auto_build`，以免丢失多角度动作元数据。
+- **视角靠文件名后缀推断**（`_split_angle`）：`front/side/high/low/diag/back` 与中文「正面/侧面/俯视/仰视/斜侧/背面」，分隔符 `_ - 空格 ·`。单角度库（服装 / 脸模）没有 side 这些角度，但**后缀照样要剥**，只是角度按正面——不剥会在显示名里留个没用的 `_side`。
 - **全量替换必须走 `tools/upgrade.py`，不许手写 rm/copy**：顺序是「快照 → 搬素材 → 结算收件箱 → 逐文件 sha256 校验 → 对齐目录」，校验有差异就拒绝删原件。替换时 `.git`、`.workbuddy*`、`inbox`、`dist` 四类永不参与删除——前两个是版本库与项目记忆，`inbox` 里是用户没结算的图包，`dist` 放发行包。改这段逻辑要同步跑 `full --dry-run` 看删除清单。
 - **发行包不许带用户数据**：`tools/pack_release.py` 的排除规则里，`poses|garment|faces/{custom,png}/` 下的图片、`meta.json`、`thumbs/` 一律剔除，`.workbuddy*` 与 `MANIFEST.txt`（打出来的产物）同样剔除，否则下次打包会把上次的清单吃回去。改规则后跑 `--list` 用 `grep` 确认零命中。
 - **缓存精度**：`_builtin` 的缓存键用 `st_mtime_ns`（秒级会在同一秒内重建后读到旧数据）；`_convert_to_webp` 同样按纳秒比较，同名覆盖源图能识别出来。
-- 验证多库时务必确认**跨库不串**：`pool(lib="pose")` 仍应只有姿态、`pool(lib="garment")` 只有服装、`pool(lib="face")` 只有脸模，自定义图按各自 `custom/` 落盘。
+- 验证多库时务必确认**跨库不串**：`pool(lib="pose")` 仍应只有姿态、`pool(lib="garment")` 只有服装、`pool(lib="face")` 只有脸模、`pool(lib="depth")` 只有深度图，自定义图按各自 `custom/` 落盘。
 
 ## 二、动手前：设计自检（强制）
 
@@ -200,13 +216,13 @@ GuliNodes 首选后端 `io.DynamicCombo`，本项目不适用：本节点含 **D
 - `README.md` 与 `README_EN.md` **逐节对齐**，改一份必须同步另一份。
 - 用户可感知的改动写进 `README.md` 的「更新记录」；只写结果（行为、参数、错误信息、兼容性），不写实现过程。
 - 数字口径固定：**288 组姿态 / 1439 张图 / 4 系列 / 26 分类 / 5 视角**（姿态库）；
-  **1405 套穿搭 / 1405 张图 / 6 类型（半身裙 440 / 连衣裙 391 / 裤装 293 / 内衣·家居 200 / 上装 58 / 泳装 23）/ 20 分类 / 1 视角（正面）**（服装库）。
+  **1405 套穿搭 / 1405 张图 / 6 类型（半身裙 440 / 连衣裙 391 / 裤装 293 / 内衣·家居 200 / 上装 58 / 泳装 23）/ 20 分类 / 1 视角（正面）**（服装库）；深度库 **288 组 / 1439 张**，五视角中 P018 缺仰视，图片只在本机用户数据目录；历代服装 **57 套 / 227 张 / 10 系列 / 2 分类**（本地 CC0 原图）；ギア动漫 **1320 套 / 7 类型系列 / 8 原始分类**（索引本地、图片在线）；CharaDB 服装 **440 套 / 15 分类 / 7 类型系列**；发型/五官 **122 张 / 6 分类**；动作 **246 组 / 281 张 / 8 分类 / 35 组正侧视角**（索引本地，用户下载后本地优先，未导入时在线）。
   上游仓库简介写的「1439 组 / 2878 张」是把文件数当组数了，不要照抄。
 
 ## 九、验证
 
 - Python：`python -m py_compile nodes.py pose_db.py api_routes.py __init__.py`
-- JS：`node --check web/gg-pose-gallery.js && node --check web/gg-garment-gallery.js`
+- JS：`node --check web/gg-pose-gallery.js && node --check web/gg-garment-gallery.js && node --check web/gg-depth-gallery.js && node --check web/gg-shisei-gallery.js && node --check web/gg-anime-costume-gallery.js && node --check web/gg-charadb-gallery.js && node --check web/gg-charadb-hair-gallery.js && node --check web/gg-charadb-pose-gallery.js`
 - 独立导入（不启动 ComfyUI）：`importlib` 载入包 → 打印 `NODE_CLASS_MAPPINGS`、`INPUT_TYPES()` 键名、
   `IS_CHANGED` 两种返回值。确认没把 `__init__` 写成必须依赖 `PromptServer` 才能导入。
 - 起**隔离实例**再跑（不要动用户正在用的 8188）：

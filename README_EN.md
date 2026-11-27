@@ -6,7 +6,7 @@
   <a href="docs/showcase.html"><img src="docs/screenshots/node-face.jpg" alt="GG Face Library" width="248"></a>
 </p>
 
-<p align="center"><sub>GG Pose Library 288 sets × 5 angles ｜ GG Garment Library 1405 outfits ｜ GG Face Library 44 faces — <a href="docs/showcase.html">click any image for the full-screen preview ↗</a></sub></p>
+<p align="center"><sub>Pose 288 sets ｜ Garment 1405 outfits ｜ Face 44 images ｜ Depth 288 sets ｜ Shisei 57 outfits ｜ Anime Costumes 1,320 ｜ CharaDB outfits 440 ｜ Hair/appearance 122 ｜ CharaDB poses 246 — <a href="docs/showcase.html">click any image for the full-screen preview ↗</a></sub></p>
 
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-custom__nodes-4f8cff)](https://github.com/comfyanonymous/ComfyUI)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/)
@@ -17,7 +17,28 @@
 
 **Browse reference libraries inside the node, pick one, get an image.**
 
-288 pose sets × 5 angles, 1405 outfits, 44 faces — pick in the gallery and the image goes straight into ControlNet / Depth / Lineart / IP-Adapter.
+Nine libraries: poses, garments, faces, depth maps, China historical costumes, ギア anime outfits, CharaDB outfits, CharaDB hair/appearance, and CharaDB poses. Pick in the gallery to output an `IMAGE` for ControlNet / Depth / Lineart / IP-Adapter. CharaDB can prefer user-provided local images; other online catalogs continue to load from their source sites.
+
+## Credits and Original Projects
+
+We thank the creators and maintainers for their galleries and catalog data. Each node links to its corresponding source project at the bottom of the node for browsing and manual downloads.
+
+The pose index (288 sets / 1,439 images / 4 series / 26 categories / 5 views) and Chinese translations come from **[anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh)**; `data/zh-dict.csv` corresponds to its `data/translations.csv`. The Shisei, ギア Anime Costume, and CharaDB Chinese catalogs also use pinned snapshots from that edition.
+
+Original gallery author: **ギア** ([@giaaibusi](https://x.com/giaaibusi)), creator of the pose, depth, realistic costume, portrait, and anime-costume galleries. Shisei is provided by **wquguru**; CharaDB by **Taki** ([@taki_auto](https://x.com/taki_auto)). Chinese edition maintained by **Anhao** · X [@anhao_ai](https://x.com/anhao_ai) · GitHub: [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh).
+
+| Gallery | Original project | Node assets |
+| --- | --- | --- |
+| Pose library (mannequin) | [AI Pose Gallery](https://ai-pose-gallery.pages.dev/) · ギア | Local images |
+| Pose depth library (Depth) | [AI Pose Depth Gallery](https://ai-pose-depth-gallery.pages.dev/) · ギア | Imported by the user; not bundled |
+| Costume library | [AI Costume Gallery](https://ai-costume-gallery.pages.dev/) · ギア | Local images |
+| Portrait library | [AI Portrait Gallery](https://ai-portrait-gallery.pages.dev/) · ギア | Source gallery |
+| China historical costumes (Shisei) | [Shisei](https://github.com/wquguru/shisei) · wquguru; pose taxonomy based on ギア’s gallery | 57 outfits / 227 CC0 views; see `shisei/NOTICE` |
+| Anime costumes | [AI Costume Anime Gallery](https://ai-costume-anime-gallery.pages.dev/) · ギア | Loaded from the source site only |
+| CharaDB anime outfits | [CharaDB](https://charadb-2fi.pages.dev/) · Taki | User downloads are auto-named in user data; missing entries load online |
+| CharaDB hair and appearance | [CharaDB](https://charadb-2fi.pages.dev/) · Taki | User downloads map to Chinese names by number/order and load locally |
+| CharaDB poses | [CharaDB](https://charadb-2fi.pages.dev/) · Taki | User downloads are adapted to Chinese; views of one action are grouped |
+
 
 > Your imported images live in `ComfyUI/user/default/guliposes/`, outside the plugin folder — upgrades never touch them.
 
@@ -44,35 +65,40 @@ cd ComfyUI/custom_nodes
 git clone --depth 1 https://github.com/guliacer/ComfyUI-GuliPoses.git
 ```
 
-No git? Grab the [Release archive](https://github.com/guliacer/ComfyUI-GuliPoses/releases/latest) (~263 MB) and extract it into `custom_nodes/`.
+No git? Grab the [Release archive](https://github.com/guliacer/ComfyUI-GuliPoses/releases/latest) (~244 MB) and extract it into `custom_nodes/`.
 
 Already on an older version with your own images inside the plugin folder? **Don't delete the folder and reinstall** — upgrade like this:
 
 ```bash
-python tools/upgrade.py full --from ComfyUI-GuliPoses-v1.2.3.zip --purge
+python tools/upgrade.py full --from ComfyUI-GuliPoses-v1.2.4.zip --purge
 ```
 
-Restart ComfyUI → right-click the canvas → **GuliPoses** → **GG 姿态库**. All images ship with the repo (~270 MB); later `git pull`s only fetch code.
+Restart ComfyUI → right-click the canvas → **GuliPoses**, then choose a library node. Pose, realistic garment, face, and Shisei images ship with the repository; depth maps must be imported from local files. ギア Anime Costume remains online. CharaDB can use numbered images that the user places in user data, with source-site fallback for entries not imported.
 
 ---
 
 ## Nodes
 
-All three share the same structure, only the library differs. Parameters are Chinese, output is one `IMAGE`, category is `GuliPoses`.
+All nine nodes share the same picking and gallery mechanisms, with a separate catalog per node. Parameters are Chinese; each outputs one `IMAGE` under `GuliPoses`.
 
 | Node | Node ID | Library | Angles | Output |
 | --- | --- | --- | --- | --- |
 | GG 姿态库 | `GuliPosePicker` | 288 pose sets × 5 angles (1439 images, 4 series / 26 categories) | front / high / low / side / diag / random | `900×1200` |
 | GG 服装库 | `GuliGarmentPicker` | 1405 outfits (6 types / 20 categories) | front only (control hidden) | `1366×2048` |
 | GG 脸模库 | `GuliFacePicker` | 44 faces, extendable | front only (control hidden) | RGB |
-
+| GG 深度库 | `GuliDepthPicker` | 288 pose sets / 1439 local depth maps; not bundled | front / high / low / side / diagonal / random | Local source size (currently 300×400) |
+| GG 中国历代服装库 | `GuliShiseiPicker` | 57 outfits / 227 view images (10 historical series) | front / diagonal / side / back / random angle | Original image size |
+| GG 动漫服装库 | `GuliAnimeCostumePicker` | 1,320 outfits (7 garment-type series / 8 source themes) | single angle (control hidden) | Source image size |
+| GG 二次元服装库 | `GuliCharaDBPicker` | 440 outfits (15 categories / 7 garment-type series) | single angle (control hidden) | Local first, source fallback |
+| GG 二次元发型与五官库 | `GuliCharaDBHairPicker` | 122 images (hair, bangs, hair colors/accessories, eye colors/shapes) | single angle (control hidden) | Local first, source fallback |
+| GG 二次元动作库 | `GuliCharaDBPosePicker` | 246 actions / 281 images (8 categories, including 35 side views) | front / side / random angle | Local first, source fallback |
 ### Shared parameters
 
 | Parameter | Active in | Notes |
 | --- | --- | --- |
 | 模式 (mode) | all | fixed pick / library-wide random / range random |
-| 姿态 / 服装 / 脸模 | fixed pick | entries of the current library |
-| 视角 (angle) | all | 6 options for poses; single-angle libraries only show「正面」 |
+| 姿态 / 服装 / 脸模 / 深度图 / 历代服装 / 动漫服装 / 二次元服装 / 素材 / 动作 | fixed pick | Depth reuses pose action names; other libraries use their own Chinese names |
+| 视角 (angle) | all | Multi-angle catalogs expose available views; single-angle catalogs hide this control |
 | 筛选系列 (series) | range random | all + series of the current library |
 | 筛选分类 (category) | range random | all + categories of the current library |
 
@@ -84,6 +110,12 @@ All three share the same structure, only the library differs. Parameters are Chi
 
 - **Garment**: six series by outfit type — skirt 440 / dress 391 / pants 293 / innerwear·home 200 / top 58 / swimwear 23, with 20 sub-categories. The original season is kept in `season`, so the search box still finds「春」「派对」and English keywords (`pleated`, `denim`).
 - **Face**: 44 by default, only a subset adapted. Want more? Drop images into `face/png/` under the user data folder; they are converted to WebP and the index is rebuilt on load.
+- **Depth**: organized into the same 288 pose sets and five views as the pose library. Run `python tools/import_depth_db.py --source "your local depth-map folder"` to validate and import existing local files; they remain in user data and are not bundled.
+- **China historical costumes (Shisei)**: 57 outfits and 227 front, diagonal, side, and back views across 10 historical series. The bundled original images are CC0; see `shisei/NOTICE`.
+- **Anime costumes (ギア)**: 1,320 Chinese-indexed outfits. Images are loaded directly from the original gallery and are not mirrored into the repository or release archive.
+- **CharaDB anime outfits**: 440 outfits across 15 source categories, grouped by garment type. Put your own numbered downloads in `charadb/downloads/`; the plugin creates Chinese-named copies and thumbnails and uses local files first.
+- **CharaDB hair and appearance**: 122 images classified as hairstyles, bangs, hair colors, hair accessories, eye colors, and pupil shapes. Put downloads in `charadb_hair/downloads/`; trailing 1–4 digit numbers such as `-01`, `_001`, or `O0001` are accepted. If a whole batch has no numbers, files are matched from item 1 in natural filename order. Only reliable matches get Chinese category/name copies; ambiguous files keep their original names.
+- **CharaDB poses**: 246 actions / 281 images across eight pose categories. The 35 matching front/side pairs share one action item; numbered files are matched by their trailing 1–4 digit sequence, while an entirely unnumbered batch follows natural filename order from item 1. Ambiguous files are not forced into the Chinese index and remain visible under their original filenames. Originals, copies, and thumbnails remain in user data and are excluded from source and release archives; entries without local downloads can load from the upstream gallery. See `charadb/NOTICE`.
 
 ---
 
@@ -167,13 +199,25 @@ inbox/            # ★ inbox: drop image packs here, imported on startup
 poses/            # pose library · img/ thumbs/ index.json
 garment/          # garment library · same
 faces/            # face library · same; png/ is deprecated, keeps only a guide
+shisei/           # China historical costumes · CC0 images and source notice
+anime_costume/    # ギア anime outfits · index only, images linked remotely
+charadb/          # CharaDB outfits · index only, images linked remotely
+charadb_hair/     # CharaDB appearance metadata, no image files
+charadb_pose/     # CharaDB pose metadata, no image files
 
 <ComfyUI>/user/default/guliposes/   # ★ your assets, never touched by upgrades
 ├── inbox/           # second inbox, the safest one
 ├── pose/custom/     # imported images + meta.json + thumbs/
 ├── pose/png/        # conversion source: raw images go here
-├── garment/…  face/…
+├── garment/…  face/…  shisei/…  anime/…
+├── charadb/downloads/     # outfit originals (001–440)
+├── charadb_hair/downloads/  # appearance originals (001–122)
+├── charadb_hair/user_images/  # Chinese-named appearance copies
+├── charadb_pose/downloads/   # pose originals (001–281)
+└── charadb_pose/user_images/ # Chinese-named front/side copies
 ```
+
+CharaDB imports need no script: put outfit, appearance, and pose downloads in their corresponding `downloads/` folders. Files with trailing 1–4 digit numbers are matched by number; an entirely unnumbered batch follows natural filename order from item 1. Only reliable matches get Chinese category/name copies and thumbnails; ambiguous files remain visible under their original filenames. Download originals are never moved or rewritten.
 
 - Images are WebP (q95), not PNG: same 1439 files, 343 MB as PNG vs 104 MB as WebP.
 - `<lib>/png/` is only a conversion source; the index reads WebP from `img/`. Converted output being overwritten is fine — your source images stay put and are re-converted on next start.
@@ -196,8 +240,9 @@ Your material lives in **`ComfyUI/user/default/guliposes/`**; the plugin folder 
 | What | Where |
 | --- | --- |
 | Imported images + display name / category | `user/default/guliposes/<lib>/custom/` |
-| Raw images added in bulk | `user/default/guliposes/<lib>/png/` |
-| Converted output, thumbnails, bundled index | inside the plugin, rebuildable |
+| Raw images added in bulk | `user/default/guliposes/<lib>/png/` (depth uses its dedicated importer) |
+| Depth maps and their index | `user/default/guliposes/depth/{img,index.json}` |
+| Other libraries’ converted output, thumbnails, bundled index | inside the plugin, rebuildable |
 
 Material left in old in-plugin locations is copied on startup (copy only, originals kept, `meta.json` merged):
 
@@ -217,7 +262,7 @@ Move it off C: with `setx GULIPOSES_DATA_DIR "W:\AI\guliposes-data"`, then resta
 python tools/upgrade.py check                       # images left in old spots, un-drained inboxes
 python tools/upgrade.py protect                     # copy only, originals untouched
 python tools/upgrade.py protect --purge             # copy, verify, then delete originals
-python tools/upgrade.py full --from gg-v1.2.3.zip   # protect + full replacement
+python tools/upgrade.py full --from gg-v1.2.4.zip   # protect + full replacement
 ```
 
 `--from` accepts a zip or an extracted folder. It does five things in order: snapshot → move material (`meta.json` merged) → drain inboxes → per-file sha256 verify (refuses to delete originals on any difference) → align the plugin tree (`.git`, `.workbuddy*`, `inbox`, `dist` untouched).
@@ -259,6 +304,10 @@ ComfyUI/custom_nodes/ComfyUI-GuliPoses/inbox/
 ├── pose/      → pose library, series「我的姿态」
 ├── garment/   → garment library
 ├── face/      → face library
+├── depth/     → depth library
+├── shisei/    → China historical costume library
+├── anime/     → ギア anime costume library
+├── charadb/   → CharaDB anime costume library
 └── the root also works, treated as poses
 ```
 
@@ -303,6 +352,35 @@ Look for the **GG** or **GuliNodes** category in the right-click menu (this plug
 
 ## Changelog
 
+### v1.2.8 — 2026-11-27
+
+- Added a source-project link at the bottom of each of the nine gallery nodes, so users can visit the original project and download materials themselves.
+- Moved original creators, Chinese-edition credits, and all nine gallery sources near the top of the README; added CharaDB hair/appearance and pose attribution.
+
+### v1.2.7 — 2026-11-27
+
+- CharaDB hair/appearance and pose imports now accept 1–4 digit suffixes and match a fully unnumbered batch from item 1 in natural filename order.
+- Duplicate, out-of-range, and otherwise ambiguous files are no longer forced into Chinese metadata; the original file and filename remain visible in the node.
+
+### v1.2.6 — 2026-11-27
+
+- Added GG CharaDB Hair & Appearance (122 images) and GG CharaDB Pose (246 actions / 281 images), with Chinese categories, names, search terms, and independent galleries.
+- Appearance assets are grouped into six categories; poses are organized into eight categories, with front/side views combined under the same action.
+- Drop downloads into each library's `downloads/` folder. Numbered files match by suffix, while a fully unnumbered batch follows natural filename order; only reliable matches get Chinese-named copies and thumbnails. Originals are retained and all image assets stay out of source and release archives.
+
+### v1.2.5 — 2026-11-27
+
+- Added GG China Historical Costumes, GG Anime Costumes, and GG CharaDB costume nodes, each with an independent gallery, index, route, and custom-image space.
+- Added the Shisei local catalog (57 outfits / 227 views); ギア Anime Costume remains online. CharaDB users can drop their own numbered downloads in user data to map them to Chinese names/categories and use local copies; these images are excluded from release archives.
+- Restricted remote image sources and paths, rejected redirects, and suppressed browser referrers. On Windows, Python certificate-chain errors retry through the system TLS verifier without disabling validation.
+- Documented source authors, attribution, and asset-use terms in the bilingual README and notices.
+
+### v1.2.4 — 2026-11-27
+
+- Added the GG Depth Library node with the pose library’s actions, series, categories, and five-view behavior, under an independent route and gallery.
+- Added a local depth-map importer that validates numbered images and readability, matches the source gallery’s series order, and creates Chinese filenames and the pose-mapped index while preserving the source files.
+- Depth-map assets stay in ComfyUI user data and are excluded from the source repository and release archive.
+
 ### v1.2.3 — 2026-10-30
 
 - Added the garment library (1405 outfits / 6 types) and face library (44 faces); three nodes now.
@@ -327,13 +405,16 @@ Look for the **GG** or **GuliNodes** category in the right-click menu (this plug
 
 ---
 
-## Credits
+## Source and asset terms
 
-Library and Chinese data come from **[anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh)**: `poses/index.json` maps one-to-one (288 sets / 1439 images / 4 series / 26 categories / 5 angles), and `data/zh-dict.csv` comes from its `data/translations.csv`.
 
-Original source: **ギア** ([@giaaibusi](https://x.com/giaaibusi)) · <https://ai-pose-gallery.pages.dev/> · Chinese edition maintained by Anhao ([@anhao_ai](https://x.com/anhao_ai))
+- The root [MIT license](LICENSE) covers this project’s code, not source images or catalog data. The Chinese edition also says source-material rights belong to their respective creators; consult each source’s terms.
+- Shisei’s upstream declares its images **CC0 1.0 Universal**. The license text and attribution notes are included in `shisei/LICENSE-images` and `shisei/NOTICE`.
+- ギア’s anime-costume images load directly from the source site and are not stored in this repository or release archive. The upstream source terms prohibit redistribution, reposting, and resale of image data and restrict certain uses; see the source terms.
+- CharaDB’s tag data is declared CC0; its images are not under MIT or CC0. The plugin does not download or distribute CharaDB images. Copies that a user places in `charadb/downloads/` stay in that ComfyUI user-data directory and are excluded by release packaging; entries without local copies continue to load from the source site. The upstream terms restrict image uses; see `charadb/NOTICE` and the upstream license.
+- The depth importer only maps files already present on the user’s computer; it does not download depth images.
 
-> Images and original data remain the property of their author. This plugin only indexes them locally and browses them inside the canvas, claiming no rights over the images. If the author objects, open an issue and the content will be removed.
+> Image and source-data rights remain with their respective creators. This project organizes indexes and displays remote images only under the applicable source terms; it does not claim rights to those assets or affiliation with their sources.
 
 Companion: [guliacer/ComfyUI-GuliNodes](https://github.com/guliacer/ComfyUI-GuliNodes) · Framework: [ComfyUI](https://github.com/comfyanonymous/ComfyUI)
 
@@ -341,6 +422,6 @@ Companion: [guliacer/ComfyUI-GuliNodes](https://github.com/guliacer/ComfyUI-Guli
 
 ## License
 
-- The **code** is MIT, see [LICENSE](LICENSE); that licence **does not** cover the images and source data under `poses/`.
+- The **code** is MIT, see [LICENSE](LICENSE); it does not cover source images or data in any library. Each gallery has separate source terms; see Credits and the included `NOTICE` files.
 - The library contains **adult-oriented content**: the sexy pose series and the sexy / innerwear / swimwear garment series are for artistic creation, pose and outfit reference, and technical study only. Not for minors.
 - This project is not affiliated with any of the source repositories above.

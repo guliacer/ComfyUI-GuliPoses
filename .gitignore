@@ -3,6 +3,20 @@
 poses/thumbs/
 garment/thumbs/
 faces/thumbs/
+shisei/thumbs/
+anime_costume/thumbs/
+charadb/thumbs/
+
+# CharaDB 下载件和自动生成的中文本地副本仅属于当前用户，不进入仓库。
+charadb/downloads/
+charadb/user_images/
+charadb/user_thumbs/
+charadb_hair/downloads/
+charadb_hair/user_images/
+charadb_hair/user_thumbs/
+charadb_pose/downloads/
+charadb_pose/user_images/
+charadb_pose/user_thumbs/
 
 # 用户在节点里导入的姿态 / 服装 / 脸模图，属于本地数据，永远不入版本库。
 # v1.2.2 起这类素材搬到 ComfyUI/user/default/guliposes/（插件外面），下面两条只

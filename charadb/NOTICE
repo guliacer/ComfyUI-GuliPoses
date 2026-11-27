@@ -1,0 +1,12 @@
+CharaDB catalog notice
+======================
+
+The bundled index is metadata only. By default, images and thumbnails are requested from https://charadb-2fi.pages.dev/. If a user places their own downloaded image files in the local `charadb/downloads/` folder under ComfyUI user data, the plugin creates Chinese-named copies and thumbnails there for that user's local gallery and node execution. These user files are outside the plugin repository and are excluded from release archives; the plugin does not fetch or distribute image files.
+
+The Chinese costume catalog rows are synchronized from anhao/ai-pose-gallery-zh at the pinned revision recorded in data/extra-costume-sources.json. Original CharaDB tags and Japanese labels are from Taki (@taki_auto); the upstream CharaDB license declares its tag data CC0 1.0. The hair/appearance and pose catalogs use the corresponding public metadata from Taki's `items_public.json`, with Chinese display labels maintained by this project.
+
+Local-only appearance and pose imports are stored under `ComfyUI/user/default/guliposes/charadb_hair/` and `charadb_pose/`. The plugin retains downloaded originals and creates Chinese-named local copies for personal use. Neither these images nor their derived thumbnails are included in the plugin repository or release archives; the plugin's MIT license does not apply to them.
+
+CharaDB images are not licensed under MIT or CC0. The upstream terms allow free use without credit but prohibit redistribution, reposting, and resale; they prohibit depicting real people or minors and say the images themselves may not be included in works for sale (the generated base model's terms also apply). See the current upstream license at https://github.com/taki-ttt/charadb/blob/main/LICENSE.
+
+The root MIT license applies only to this plugin's code and does not grant rights to third-party images or catalog data.

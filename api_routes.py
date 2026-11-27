@@ -1,4 +1,4 @@
-"""把多库姿态/服装图库暴露给前端：索引 / 缩略图 / 原图，以及自定义图的导入与删除。
+"""把多库姿态/服装/深度图库暴露给前端：索引 / 缩略图 / 原图，以及自定义图的导入与删除。
 
 每个库（pose / garment ...）各自注册一组 /<prefix>/* 路由，目录隔离、互不干扰。
 索引是内置库与 poses/<lib>/custom/ 的合并结果，每次请求现算（目录没变时不重扫、不解码图片）。
@@ -18,11 +18,30 @@ except ImportError:  # 脱离 ComfyUI 单独导入时不注册路由
     PromptServer = None
 
 
+_IMAGE_CONTENT_TYPES = {
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".gif": "image/gif",
+    ".bmp": "image/bmp",
+}
+
+
+def _file_response(path: Path, cache: str):
+    # Python on Windows may not register WebP in mimetypes; send a stable browser MIME.
+    content_type = _IMAGE_CONTENT_TYPES.get(Path(path).suffix.lower())
+    headers = {"Cache-Control": cache}
+    if content_type:
+        headers["Content-Type"] = content_type
+    return web.FileResponse(path, headers=headers)
+
+
 def _serve(folder: Path, name: str, cache: str):
     target = (folder / Path(name).name).resolve()
     if folder.resolve() not in target.parents or not target.is_file():
         raise web.HTTPNotFound()
-    return web.FileResponse(target, headers={"Cache-Control": cache})
+    return _file_response(target, cache)
 
 
 def _make_handlers(lib: str):
@@ -33,13 +52,34 @@ def _make_handlers(lib: str):
         return web.json_response(data, headers={"Cache-Control": "no-cache"})
 
     async def lib_thumb(request):
-        # 缩略图不随仓库分发（能省体积/文件数），首次请求时用原图现生成
+        # CharaDB 用户下载件先命中本地派生缩略图；未导入时仍只重定向到索引白名单。
+        if pose_db.LIB_DIRS[lib].get("remote_images"):
+            local = await asyncio.to_thread(
+                pose_db.user_imported_asset, lib, request.match_info["name"], "thumb"
+            )
+            if local is not None:
+                return _file_response(local, "no-cache")
+            url = await asyncio.to_thread(pose_db.external_image_url, lib, request.match_info["name"], "thumb")
+            if url is None:
+                raise web.HTTPNotFound()
+            return web.HTTPFound(url, headers={"Referrer-Policy": "no-referrer"})
+        # Local thumbnails are derived on first view and not bundled.
         path = await asyncio.to_thread(pose_db.ensure_thumb, request.match_info["name"], lib)
         if path is None:
             raise web.HTTPNotFound()
-        return web.FileResponse(path, headers={"Cache-Control": "public, max-age=604800"})
+        return _file_response(path, "public, max-age=604800")
 
     async def lib_img(request):
+        if pose_db.LIB_DIRS[lib].get("remote_images"):
+            local = await asyncio.to_thread(
+                pose_db.user_imported_asset, lib, request.match_info["name"], "img"
+            )
+            if local is not None:
+                return _file_response(local, "no-cache")
+            url = await asyncio.to_thread(pose_db.external_image_url, lib, request.match_info["name"], "img")
+            if url is None:
+                raise web.HTTPNotFound()
+            return web.HTTPFound(url, headers={"Referrer-Policy": "no-referrer"})
         return _serve(pose_db.LIB_DIRS[lib]["img"], request.match_info["name"], "public, max-age=604800")
 
     async def lib_custom_thumb(request):
@@ -137,10 +177,16 @@ def register_lib(lib: str, prefix: str) -> None:
 
 
 def register() -> None:
-    # 姿态库（默认）与服装库各自一组路由；加库只需在此追加一行
+    # 每个库各自一组路由；远程图片库只按索引令牌重定向到固定来源。
     register_lib("pose", "guliposes")
     register_lib("garment", "guligarments")
     register_lib("face", "gulifaces")
+    register_lib("depth", "gulidepths")
+    register_lib("shisei", "gulishisei")
+    register_lib("anime", "gulianimecostumes")
+    register_lib("charadb", "gulicharadb")
+    register_lib("charadb_hair", "gulicharadb-hair")
+    register_lib("charadb_pose", "gulicharadb-pose")
 
 
 # 在模块导入时注册，__init__.py 因此只保留映射与 WEB_DIRECTORY，不再写逻辑。

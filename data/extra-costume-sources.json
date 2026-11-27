@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/anhao/ai-pose-gallery-zh",
+  "revision": "8b6243fb8d5329f4ed12efa1b1f1137908d49c92",
+  "files": {
+    "data/costume-shisei-zh.json": {
+      "source_path": "data/costume-shisei-zh.json",
+      "sha256": "6e11e9355cb88e8ee29752502e938ead8d19665ada2f1b1b20fedf24342ec0ac",
+      "bytes": 136677
+    },
+    "data/costume-gia-anime-zh.json": {
+      "source_path": "data/costume-gia-anime-zh.json",
+      "sha256": "9a234c57fc71b07daea5bbd40137ead68bbf7aa5faeca4a1c73c981cd2360914",
+      "bytes": 1414547
+    },
+    "data/costume-anime-zh.json": {
+      "source_path": "data/costume-anime-zh.json",
+      "sha256": "841703b3eee3bbb923e4f12e6a5b4a883611f068e5a85dcc1aaeb943bd453c7c",
+      "bytes": 348692
+    },
+    "data/shisei/source.json": {
+      "source_path": "data/shisei/source.json",
+      "sha256": "f357f5a2d986afb1600cf1022dcd0271c8c30bd0b7089c4051520ba5f1f82a92",
+      "bytes": 569
+    },
+    "data/shisei/images-manifest.json": {
+      "source_path": "data/shisei/images-manifest.json",
+      "sha256": "1b294d36c1665b49328c7480b9d7f8988b769b8289606eb19e5bbd20a932665d",
+      "bytes": 147317
+    },
+    "data/gia-anime/source.json": {
+      "source_path": "data/gia-anime/source.json",
+      "sha256": "47e75ba6105b809f8f58d87ec21888d1777169adcd64ae0d993d80791fb2168b",
+      "bytes": 450
+    },
+    "data/charadb/source.json": {
+      "source_path": "data/charadb/source.json",
+      "sha256": "f9116001c32a19a1a73a96913c0c5a7dc6393977b1a569ad03e5ae783d479351",
+      "bytes": 437
+    },
+    "shisei/NOTICE": {
+      "source_path": "data/shisei/NOTICE",
+      "sha256": "4f63b0955507193d860cd745fea51666017dc4b37ea35cfce44413de6eba1480",
+      "bytes": 1119
+    },
+    "shisei/LICENSE-images": {
+      "source_path": "data/shisei/LICENSE-images",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    }
+  }
+}

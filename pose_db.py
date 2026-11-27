@@ -1,7 +1,7 @@
 """多库索引、取图范围与图片定位。
 
 本项目把「白模参考图库」抽象成一个可实例化的库（lib）：pose=姿态库、garment=服装库、
-face=脸模库。每个库各自有目录、index.json 与角度集，资源平铺存放，
+face=脸模库、depth=深度图库。每个库各自有目录、index.json 与角度集，资源平铺存放，
 分类信息全部写在索引里（与姿态库约定一致，不靠子目录分堆）。
 
 内置库索引由 tools/build_*_db.py 生成，索引缺失时 auto_build() 也会把原始图
@@ -15,12 +15,20 @@ face=脸模库。每个库各自有目录、index.json 与角度集，资源平�
 视角按该库的角度集处理（姿态库 5 视角，服装库 / 脸模库单角度）。
 """
 
+import base64
+import filecmp
+import hashlib
 import io
 import json
 import os
 import re
 import shutil
+import ssl
+import subprocess
 import threading
+import urllib.error
+import urllib.parse
+import urllib.request
 import uuid
 import zipfile
 from datetime import datetime
@@ -46,6 +54,11 @@ DB_DIR = NODE_DIR / "poses"
 GARMENT_DIR = NODE_DIR / "garment"
 # 脸模库（face）同样与 poses 平级，目录名是 faces（已在插件根目录下）
 FACE_DIR = NODE_DIR / "faces"
+SHISEI_DIR = NODE_DIR / "shisei"
+ANIME_COSTUME_DIR = NODE_DIR / "anime_costume"
+CHARADB_DIR = NODE_DIR / "charadb"
+CHARADB_HAIR_DIR = NODE_DIR / "charadb_hair"
+CHARADB_POSE_DIR = NODE_DIR / "charadb_pose"
 
 # ---------------------------------------------------------------------------
 # 用户数据目录：一定放在插件目录**外面**。
@@ -120,6 +133,40 @@ def custom_dir(lib: str = "pose") -> Path:
     return user_lib_dir(lib) / "custom"
 
 
+def charadb_download_dir() -> Path:
+    """CharaDB 原始下载件的投放目录；原件保留，规范中文副本另行生成。"""
+    return user_lib_dir("charadb") / "downloads"
+
+
+def charadb_user_image_dir() -> Path:
+    """CharaDB 用户本地中文命名图片目录（位于插件目录之外）。"""
+    return user_lib_dir("charadb") / "user_images"
+
+
+def charadb_user_thumb_dir() -> Path:
+    """CharaDB 用户本地图片的派生缩略图目录。"""
+    return user_lib_dir("charadb") / "user_thumbs"
+
+
+def charadb_aux_download_dir(lib: str) -> Path:
+    """CharaDB 发型/动作原始下载件的投放目录；原件保留不改。"""
+    if lib not in {"charadb_hair", "charadb_pose"}:
+        raise ValueError(f"不是 CharaDB 本地图集：{lib}")
+    return user_lib_dir(lib) / "downloads"
+
+
+def charadb_aux_user_image_dir(lib: str) -> Path:
+    if lib not in {"charadb_hair", "charadb_pose"}:
+        raise ValueError(f"不是 CharaDB 本地图集：{lib}")
+    return user_lib_dir(lib) / "user_images"
+
+
+def charadb_aux_user_thumb_dir(lib: str) -> Path:
+    if lib not in {"charadb_hair", "charadb_pose"}:
+        raise ValueError(f"不是 CharaDB 本地图集：{lib}")
+    return user_lib_dir(lib) / "user_thumbs"
+
+
 # 姿态库（默认库）路径
 INDEX_FILE = DB_DIR / "index.json"
 IMG_DIR = DB_DIR / "img"
@@ -129,7 +176,7 @@ CUSTOM_THUMB_DIR = CUSTOM_DIR / "thumbs"
 CUSTOM_META_FILE = CUSTOM_DIR / "meta.json"
 
 # 通用角度标签（姿态库用全 5 视角；服装/脸模库在自己的索引与 LIB_DIRS 里声明自己的角度集）
-ANGLE_LABELS = {"front": "正面", "high": "俯视", "low": "仰视", "side": "侧面", "diag": "斜侧"}
+ANGLE_LABELS = {"front": "正面", "high": "俯视", "low": "仰视", "side": "侧面", "diag": "斜侧", "back": "背面"}
 LABEL_TO_ANGLE = {label: key for key, label in ANGLE_LABELS.items()}
 RANDOM_ANGLE = "随机视角"
 ANGLE_CHOICES = list(ANGLE_LABELS.values()) + [RANDOM_ANGLE]
@@ -166,7 +213,258 @@ LIB_DIRS = {
         "custom_meta": custom_dir("face") / "meta.json",
         "angles": {"front": "正面"},
     },
+    # 深度图及映射索引全放用户数据目录；插件仓库和发行包不带这批外部素材。
+    "depth": {
+        "index": user_lib_dir("depth") / "index.json",
+        "img": user_lib_dir("depth") / "img",
+        "thumb": user_lib_dir("depth") / "thumbs",
+        "custom": custom_dir("depth"),
+        "custom_thumb": custom_dir("depth") / "thumbs",
+        "custom_meta": custom_dir("depth") / "meta.json",
+        "angles": ANGLE_LABELS,
+        "auto_build": False,
+        "external": True,
+    },
+    "shisei": {
+        "index": SHISEI_DIR / "index.json",
+        "img": SHISEI_DIR / "img",
+        "thumb": SHISEI_DIR / "thumbs",
+        "custom": custom_dir("shisei"),
+        "custom_thumb": custom_dir("shisei") / "thumbs",
+        "custom_meta": custom_dir("shisei") / "meta.json",
+        "angles": {"front": "正面", "diag": "斜侧", "side": "侧面", "back": "背面"},
+        "auto_build": False,
+    },
+    "anime": {
+        "index": ANIME_COSTUME_DIR / "index.json",
+        "img": ANIME_COSTUME_DIR / "img",
+        "thumb": ANIME_COSTUME_DIR / "thumbs",
+        "custom": custom_dir("anime"),
+        "custom_thumb": custom_dir("anime") / "thumbs",
+        "custom_meta": custom_dir("anime") / "meta.json",
+        "angles": {"front": "正面"},
+        "auto_build": False,
+        "remote_images": True,
+    },
+    "charadb": {
+        "index": CHARADB_DIR / "index.json",
+        "img": CHARADB_DIR / "img",
+        "thumb": CHARADB_DIR / "thumbs",
+        "custom": custom_dir("charadb"),
+        "custom_thumb": custom_dir("charadb") / "thumbs",
+        "custom_meta": custom_dir("charadb") / "meta.json",
+        "angles": {"front": "正面"},
+        "auto_build": False,
+        "remote_images": True,
+    },
+    "charadb_hair": {
+        "index": CHARADB_HAIR_DIR / "index.json", "img": CHARADB_HAIR_DIR / "img",
+        "thumb": CHARADB_HAIR_DIR / "thumbs", "custom": custom_dir("charadb_hair"),
+        "custom_thumb": custom_dir("charadb_hair") / "thumbs",
+        "custom_meta": custom_dir("charadb_hair") / "meta.json",
+        "angles": {"front": "正面"}, "auto_build": False, "remote_images": True,
+    },
+    "charadb_pose": {
+        "index": CHARADB_POSE_DIR / "index.json", "img": CHARADB_POSE_DIR / "img",
+        "thumb": CHARADB_POSE_DIR / "thumbs", "custom": custom_dir("charadb_pose"),
+        "custom_thumb": custom_dir("charadb_pose") / "thumbs",
+        "custom_meta": custom_dir("charadb_pose") / "meta.json",
+        "angles": {"front": "正面", "side": "侧面"},
+        "auto_build": False, "remote_images": True,
+    },
 }
+
+
+# Online artwork is never proxied from arbitrary URLs: only these exact hosts and
+# source-specific paths are accepted from the pinned catalog snapshots.
+REMOTE_IMAGE_RULES = {
+    "anime": {
+        "host": "ai-costume-anime-gallery.pages.dev",
+        "thumb": re.compile(r"^/thumbs/[A-Z0-9_-]+\.webp$"),
+        "img": re.compile(r"^/img/[A-Z0-9_-]+\.webp$"),
+        "original": re.compile(r"^/png/[A-Z0-9_-]+\.png$"),
+        "format": "PNG",
+        "mime": "image/png",
+    },
+    "charadb": {
+        "host": "charadb-2fi.pages.dev",
+        "thumb": re.compile(r"^/thumb/O\d{3}\.webp$"),
+        "img": re.compile(r"^/img/O\d{3}\.jpg$"),
+        "original": re.compile(r"^/img/O\d{3}\.jpg$"),
+        "format": "JPEG",
+        "mime": "image/jpeg",
+    },
+    "charadb_hair": {
+        "host": "charadb-2fi.pages.dev",
+        "thumb": re.compile(r"^/thumb/H\d{3}\.webp$"),
+        "img": re.compile(r"^/img/H\d{3}\.jpg$"),
+        "original": re.compile(r"^/img/H\d{3}\.jpg$"),
+        "format": "JPEG", "mime": "image/jpeg",
+    },
+    "charadb_pose": {
+        "host": "charadb-2fi.pages.dev",
+        "thumb": re.compile(r"^/thumb/P\d{3}(?:-s)?\.webp$"),
+        "img": re.compile(r"^/img/P\d{3}(?:-s)?\.jpg$"),
+        "original": re.compile(r"^/img/P\d{3}(?:-s)?\.jpg$"),
+        "format": "JPEG", "mime": "image/jpeg",
+    },
+}
+REMOTE_IMAGE_MAX_BYTES = 10 * 1024 * 1024
+REMOTE_IMAGE_MAX_PIXELS = 20_000_000
+
+# Some Windows Python bundles ship an OpenSSL CA bundle whose cross-signed Let's Encrypt
+# chain expires before the current Windows trust store does. The fallback below uses the
+# native Windows Schannel verifier; it never disables certificate validation or redirects.
+_WINDOWS_SCHANNEL_IMAGE_SCRIPT = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Net.Http
+$url = [Console]::In.ReadLine()
+$expectedHost = [Console]::In.ReadLine()
+$expectedMime = [Console]::In.ReadLine()
+$uri = [Uri]$url
+if ($uri.Scheme -cne 'https' -or $uri.Host -cne $expectedHost -or $uri.Port -ne 443 -or
+    $uri.UserInfo -or $uri.Query -or $uri.Fragment) { exit 2 }
+if ($expectedHost -ceq 'ai-costume-anime-gallery.pages.dev') {
+    $expectedMimeByHost = 'image/png'
+    $pathAllowed = $uri.AbsolutePath -cmatch '^/png/[A-Z0-9_-]+\.png$'
+} elseif ($expectedHost -ceq 'charadb-2fi.pages.dev') {
+    $expectedMimeByHost = 'image/jpeg'
+    $pathAllowed = $uri.AbsolutePath -cmatch '^/img/(O[0-9]{3}|H[0-9]{3}|P[0-9]{3}(-s)?)\.jpg$'
+} else { exit 2 }
+if (-not $pathAllowed -or $expectedMime -cne $expectedMimeByHost) { exit 2 }
+$handler = [System.Net.Http.HttpClientHandler]::new()
+$handler.AllowAutoRedirect = $false
+$client = [System.Net.Http.HttpClient]::new($handler)
+$client.Timeout = [TimeSpan]::FromSeconds(20)
+$request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Get, $uri)
+$request.Headers.UserAgent.ParseAdd('ComfyUI-GuliPoses/1.3')
+$request.Headers.Accept.ParseAdd($expectedMime)
+$response = $client.SendAsync($request, [System.Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
+try {
+    if ([int]$response.StatusCode -ne 200 -or $response.Content.Headers.ContentType.MediaType -cne $expectedMime) { exit 3 }
+    $length = $response.Content.Headers.ContentLength
+    if ($null -ne $length -and $length -gt 10485760) { exit 4 }
+    $stream = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+    $output = [Console]::OpenStandardOutput()
+    $buffer = New-Object byte[] 65536
+    $total = 0
+    while (($read = $stream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+        $total += $read
+        if ($total -gt 10485760) { exit 4 }
+        $output.Write($buffer, 0, $read)
+    }
+    if ($null -ne $length -and $total -ne $length) { exit 5 }
+    $output.Flush()
+    $stream.Dispose()
+} finally {
+    $response.Dispose(); $request.Dispose(); $client.Dispose(); $handler.Dispose()
+}
+"""
+
+
+def _external_url_allowed(lib: str, value: str, kind: str) -> bool:
+    rule = REMOTE_IMAGE_RULES.get(lib)
+    if not rule or not isinstance(value, str):
+        return False
+    try:
+        parsed = urllib.parse.urlsplit(value)
+        port = parsed.port
+    except ValueError:
+        return False
+    return (
+        parsed.scheme == "https"
+        and parsed.hostname == rule["host"]
+        and port is None
+        and not parsed.username
+        and not parsed.password
+        and not parsed.query
+        and not parsed.fragment
+        and bool(rule[kind].fullmatch(parsed.path))
+    )
+
+
+def external_image_url(lib: str, name: str, kind: str) -> Optional[str]:
+    """Resolve an image token from this library's own index to a restricted URL."""
+    cfg = _lib_cfg(lib)
+    if not cfg.get("remote_images") or kind not in ("img", "thumb"):
+        return None
+    url_field = "img_url" if kind == "img" else "thumb_url"
+    url_kind = kind
+    for pose in _builtin(lib).get("poses", []):
+        for entry in pose.get("angles", {}).values():
+            if entry.get(kind) != name:
+                continue
+            value = entry.get(url_field)
+            if _external_url_allowed(lib, value, url_kind):
+                return value
+    return None
+
+
+class _NoExternalRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError("远程图片地址不允许重定向")
+
+
+def _fetch_remote_image_windows(url: str, rule: dict) -> bytes:
+    """Use Windows Schannel when the bundled Python CA chain is stale; keep TLS checks on."""
+    powershell = shutil.which("powershell.exe") or shutil.which("powershell")
+    if not powershell:
+        raise ValueError("Windows PowerShell 不可用，无法使用系统 HTTPS 证书链重试")
+    encoded_script = base64.b64encode(_WINDOWS_SCHANNEL_IMAGE_SCRIPT.encode("utf-16le")).decode("ascii")
+    payload = f"{url}\n{rule['host']}\n{rule['mime']}\n".encode("ascii")
+    result = subprocess.run(
+        [powershell, "-NoLogo", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded_script],
+        input=payload,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        timeout=25,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise ValueError(f"Windows HTTPS 校验或图片响应失败（状态 {result.returncode}）")
+    if not result.stdout or len(result.stdout) > REMOTE_IMAGE_MAX_BYTES:
+        raise ValueError("远程图片为空或超过 10 MB")
+    return result.stdout
+
+
+def open_image(path, lib: str = "pose"):
+    """Open a local image or fetch one allowlisted original from a remote-only library."""
+    if not isinstance(path, str):
+        return Image.open(path)
+    cfg = _lib_cfg(lib)
+    rule = REMOTE_IMAGE_RULES.get(lib)
+    if not cfg.get("remote_images") or not _external_url_allowed(lib, path, "original"):
+        raise PoseDBMissing("远程图片地址不在该图库允许的来源清单内。")
+    try:
+        opener = urllib.request.build_opener(_NoExternalRedirect())
+        request = urllib.request.Request(
+            path,
+            headers={"User-Agent": "ComfyUI-GuliPoses/1.3", "Accept": rule["mime"]},
+        )
+        try:
+            with opener.open(request, timeout=20) as response:
+                if response.status != 200 or response.headers.get_content_type() != rule["mime"]:
+                    raise ValueError("远程响应的图片类型不正确")
+                if int(response.headers.get("Content-Length", "0") or 0) > REMOTE_IMAGE_MAX_BYTES:
+                    raise ValueError("远程图片超过 10 MB")
+                raw = response.read(REMOTE_IMAGE_MAX_BYTES + 1)
+        except (urllib.error.URLError, ssl.SSLCertVerificationError) as err:
+            reason = getattr(err, "reason", err)
+            if os.name != "nt" or not isinstance(reason, ssl.SSLCertVerificationError):
+                raise
+            raw = _fetch_remote_image_windows(path, rule)
+        if len(raw) > REMOTE_IMAGE_MAX_BYTES:
+            raise ValueError("远程图片超过 10 MB")
+        image = Image.open(io.BytesIO(raw))
+        if image.format != rule["format"] or image.width * image.height > REMOTE_IMAGE_MAX_PIXELS:
+            image.close()
+            raise ValueError("远程图片格式或尺寸不符合图库要求")
+        image.load()
+        return image
+    except Exception as err:
+        raise PoseDBMissing(
+            f"远程服装图加载失败：{err}。请检查网络连接，或稍后重试原站图片。"
+        ) from err
 
 
 def _lib_cfg(lib: str = "pose") -> dict:
@@ -217,7 +515,9 @@ def migrate_legacy_userdata(move: bool = False) -> list[str]:
     for lib in LIB_DIRS:
         root = LIB_DIRS[lib]["index"].parent
         for legacy, target in ((root / "custom", custom_dir(lib)), (root / RAW_SUBDIR, raw_dir(lib))):
-            if legacy.is_dir():
+            # 某些库（如深度图库）的索引根本身就在用户数据目录；源/目标相同，
+            # 不可把它当作旧位置迁移，否则 move 模式会删掉用户自己的文件。
+            if legacy.is_dir() and legacy.resolve() != target.resolve():
                 legacy_dirs.append((lib, legacy, target))
     for lib, legacy, target in legacy_dirs:
         for src in sorted(legacy.rglob("*")):
@@ -285,17 +585,27 @@ _USER_DATA_README = """GG 图库（ComfyUI-GuliPoses）· 用户素材目录
 升级 / 重装节点不会动这里的任何东西。可以把整个 guliposes 文件夹备份或挪到别的盘，
 再用环境变量 GULIPOSES_DATA_DIR 指过来。
 
-pose/  garment/  face/   三个库各一份，结构相同：
+pose/  garment/  face/  depth/   各图库分别存放：
 
   custom/    节点里点「导入」放进来、或右键删除的图都在这。里面有：
                *.webp / *.png ...   图片本体
                meta.json            显示名 / 分类 / 视角
                thumbs/              缩略图（可删，会自动重生成）
-  png/       想批量加图就把原始图（PNG / JPG / BMP）丢这里，重启 ComfyUI 会自动
-             转成 WebP 并重建索引。兼容旧位置：插件目录里的 /png/ 也还认。
+  png/       姿态 / 服装 / 脸模库可把原始图丢这里，重启后自动转换并重建索引。
+             深度图库需通过 tools/import_depth_db.py 建索引，不走自动转码。
 
 内置图库（随身分发的姿态 / 服装 / 脸模）不在这里——那些在插件目录下，
 升级时被覆盖是正常的，反正每次升级都是同一批官方素材。
+
+depth/ 专门保存本机深度图图库（img/、index.json、thumbs/）；用
+`python tools/import_depth_db.py --source <本地深度图目录>` 导入并按姿态/视角映射。
+深度图不由插件下载，也不进入插件发行包。
+
+charadb/downloads/      CharaDB 二次元服装下载件（001…440）
+charadb_hair/downloads/  CharaDB 发型/五官下载件（001…122）
+charadb_pose/downloads/  CharaDB 动作下载件（001…281，含正面/侧面）
+将文件放入各自目录并保留末尾三位编号；节点载入图库时自动生成中文分类/名称副本与缩略图。
+下载原件不改动；这些素材均只在用户数据目录中，不会随插件发布。
 
 命令行工具（用 ComfyUI 自带的 python 跑）：
   python tools/userdata.py info      看数据在哪、有多少
@@ -379,6 +689,15 @@ _builtin_cache: dict = {}   # lib -> {"index":..., "mtime":...}
 _custom_cache: dict = {}    # lib -> {"poses":..., "sig":..., "meta":..., "meta_mtime":...}
 _raw_cache: dict = {}       # lib -> {"sig":..., "pending":...}  原始图是否有待转换的新图
 _auto_sig: dict = {}        # lib -> index.json 里记录的 imgSig（自动建库的库才非 None）
+_charadb_import_lock = threading.RLock()
+_charadb_import_cache: dict = {"signature": None, "assets": {}}
+_charadb_aux_import_cache: dict = {}
+_charadb_aux_fallback_cache: dict = {}
+_CHARADB_DOWNLOAD_ID_RE = re.compile(r"(?:^|[-_ ])(?:O)?(\d{3})$", re.IGNORECASE)
+_CHARADB_AUX_DOWNLOAD_ID_RE = re.compile(r"(?:^|[-_ ])(?:O)?(\d{1,4})$", re.IGNORECASE)
+_CHARADB_USER_IMAGE_ID_RE = re.compile(r"_CHD-(\d{4})$", re.IGNORECASE)
+_CHARADB_IMPORT_MAX_BYTES = 50 * 1024 * 1024
+_CHARADB_IMPORT_MAX_PIXELS = 20_000_000
 
 
 
@@ -387,7 +706,11 @@ class PoseDBMissing(RuntimeError):
 
 
 def _custom_series_name(lib: str = "pose") -> str:
-    return {"pose": "我的姿态", "garment": "我的服装", "face": "我的脸模"}.get(lib, "我的")
+    return {
+        "pose": "我的姿态", "garment": "我的服装", "face": "我的脸模", "depth": "我的深度图",
+        "shisei": "我的历代服装", "anime": "我的动漫服装", "charadb": "我的二次元服装",
+        "charadb_hair": "我的二次元外观", "charadb_pose": "我的二次元动作",
+    }.get(lib, "我的")
 
 
 def _empty_base(angles: dict) -> dict:
@@ -417,7 +740,8 @@ def _builtin(lib: str = "pose"):
     if mtime is None:
         # 索引缺失：库目录里若直接放了原始图（默认 PNG），现场转 WebP 并建索引，
         # 用户把图丢进对应目录、重启即可用，不必手动跑 build 脚本。
-        auto_build(lib)
+        if cfg.get("auto_build", True):
+            auto_build(lib)
         try:
             mtime = cfg["index"].stat().st_mtime_ns
         except OSError:
@@ -437,6 +761,470 @@ def _builtin(lib: str = "pose"):
     cache["index"] = data
     cache["mtime"] = mtime
     return data
+
+
+def _charadb_folder_signature(folder: Path) -> tuple:
+    """读取指定用户目录的轻量签名；不递归、不解码图片。"""
+    try:
+        folder_sig = folder.stat().st_mtime_ns
+        entries = []
+        with os.scandir(folder) as found:
+            for item in found:
+                if not item.is_file():
+                    continue
+                if Path(item.name).suffix.lower() not in IMAGE_EXTS:
+                    continue
+                stat = item.stat()
+                entries.append((item.name, stat.st_size, stat.st_mtime_ns))
+        return folder_sig, tuple(sorted(entries))
+    except OSError:
+        return None
+
+
+def _charadb_download_number(filename: str) -> Optional[int]:
+    """从下载文件末尾的 -001 / _001 / O001 编号解析 CharaDB 的 O001。"""
+    match = _CHARADB_DOWNLOAD_ID_RE.search(Path(filename).stem)
+    if not match:
+        return None
+    number = int(match.group(1))
+    return number if 1 <= number <= 440 else None
+
+
+def _charadb_safe_component(value: str, fallback: str) -> str:
+    text = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', " ", str(value or ""))
+    text = re.sub(r"\s+", "_", text).strip(" ._") or fallback
+    if text.upper() in RESERVED_NAMES:
+        text = f"_{text}"
+    return text[:90].rstrip(" ._") or fallback
+
+
+def _charadb_import_signature() -> tuple:
+    try:
+        index_mtime = LIB_DIRS["charadb"]["index"].stat().st_mtime_ns
+    except OSError:
+        index_mtime = None
+    return (
+        index_mtime,
+        _charadb_folder_signature(charadb_download_dir()),
+        _charadb_folder_signature(charadb_user_image_dir()),
+    )
+
+
+def _validate_charadb_download(path: Path) -> None:
+    if path.stat().st_size > _CHARADB_IMPORT_MAX_BYTES:
+        raise ValueError("文件超过 50 MB")
+    with Image.open(path) as image:
+        if image.format not in {"PNG", "JPEG", "WEBP", "BMP"}:
+            raise ValueError("只支持 PNG、JPEG、WebP、BMP 图片")
+        if image.width * image.height > _CHARADB_IMPORT_MAX_PIXELS:
+            raise ValueError("图片尺寸超过 2000 万像素")
+        image.verify()
+
+
+def _charadb_copy_original(src: Path, dst: Path) -> bool:
+    """以原格式原样复制下载图；返回是否更新了规范中文副本。"""
+    if dst.is_file():
+        try:
+            if filecmp.cmp(src, dst, shallow=False):
+                return False
+        except OSError:
+            pass
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(f".{dst.name}.{uuid.uuid4().hex}.tmp")
+    try:
+        shutil.copyfile(src, tmp)
+        shutil.copystat(src, tmp)
+        os.replace(tmp, dst)
+    except OSError:
+        tmp.unlink(missing_ok=True)
+        raise
+    return True
+
+
+def _sync_charadb_downloads(catalog: Optional[dict] = None) -> dict:
+    """把下载目录中的编号图配到既有 CharaDB 中文记录，副本仅落在用户数据目录。"""
+    with _charadb_import_lock:
+        download_dir = charadb_download_dir()
+        image_dir = charadb_user_image_dir()
+        thumb_dir = charadb_user_thumb_dir()
+        download_dir.mkdir(parents=True, exist_ok=True)
+        image_dir.mkdir(parents=True, exist_ok=True)
+        thumb_dir.mkdir(parents=True, exist_ok=True)
+        guide = download_dir / "放入下载图片即可自动归类.txt"
+        if not guide.exists():
+            try:
+                with guide.open("x", encoding="utf-8", newline="\n") as stream:
+                    stream.write(
+                        "把 CharaDB 服装图片直接放在本目录。\n"
+                        "文件名末尾的 -001、_001 或 O001 会匹配 O001 条目；图片原件保留不动。\n"
+                        "插件会按内置中文索引生成 user_images/分类_服装名称_CHD-编号 文件，画廊及节点优先使用本地副本。\n"
+                        "本目录及生成副本位于 ComfyUI 用户数据区，不会进入插件发行包。\n"
+                    )
+            except FileExistsError:
+                pass
+            except OSError as err:
+                _log(f"[GG CharaDB] 写入下载目录说明失败：{err}")
+
+        if catalog is None:
+            catalog = _builtin("charadb")
+        poses = catalog.get("poses", [])
+        by_number = {}
+        for pose in poses:
+            match = re.search(r"O(\d{3})$", str(pose.get("no", "")))
+            if match:
+                by_number[int(match.group(1))] = pose
+
+        signature = _charadb_import_signature()
+        cached = _charadb_import_cache
+        if cached.get("signature") == signature:
+            assets = cached.get("assets", {})
+            if all(path.is_file() for path in assets.values()):
+                return assets
+
+        assets = {}
+        # 已生成副本是持久化数据：即使用户清空 downloads/，仍能继续离线使用。
+        saved = []
+        try:
+            saved = [
+                image_dir / name
+                for name in os.listdir(image_dir)
+                if (image_dir / name).is_file()
+                and (image_dir / name).suffix.lower() in IMAGE_EXTS
+                and _CHARADB_USER_IMAGE_ID_RE.search((image_dir / name).stem)
+            ]
+        except OSError:
+            pass
+        saved.sort(key=lambda path: (path.stat().st_mtime_ns, path.name))
+        for path in saved:
+            match = _CHARADB_USER_IMAGE_ID_RE.search(path.stem)
+            number = int(match.group(1)) if match else 0
+            pose = by_number.get(number)
+            if pose:
+                _register_charadb_local_asset(assets, pose, path, thumb_dir)
+
+        grouped = {}
+        unmatched = 0
+        try:
+            with os.scandir(download_dir) as entries:
+                for item in entries:
+                    if not item.is_file() or Path(item.name).suffix.lower() not in IMAGE_EXTS:
+                        continue
+                    number = _charadb_download_number(item.name)
+                    if number is None or number not in by_number:
+                        unmatched += 1
+                        continue
+                    grouped.setdefault(number, []).append(Path(item.path))
+        except OSError:
+            pass
+
+        imported = 0
+        duplicates = 0
+        failed = []
+        for number, candidates in sorted(grouped.items()):
+            if len(candidates) != 1:
+                duplicates += 1
+                continue
+            src = candidates[0]
+            pose = by_number[number]
+            suffix = src.suffix.lower()
+            category = _charadb_safe_component(pose.get("cat"), "二次元服装")
+            name = _charadb_safe_component(pose.get("name"), pose.get("code", f"O{number:03d}"))
+            code = _charadb_safe_component(pose.get("code"), f"O{number:03d}")
+            dst = image_dir / f"{category}_{name}_{code}{suffix}"
+            try:
+                _validate_charadb_download(src)
+                changed = _charadb_copy_original(src, dst)
+                if changed:
+                    imported += 1
+                _register_charadb_local_asset(assets, pose, dst, thumb_dir, force_thumb=changed)
+            except Exception as err:
+                failed.append(f"{src.name}（{err}）")
+
+        cached["assets"] = assets
+        cached["signature"] = _charadb_import_signature()
+        if imported or duplicates or unmatched or failed:
+            local_count = sum(1 for kind, _token in assets if kind == "img")
+            details = [f"已有 {local_count} 套服装可从本地读取"]
+            if imported:
+                details.append(f"本次新增或更新 {imported} 张中文命名副本")
+            if duplicates:
+                details.append(f"{duplicates} 个编号存在重名文件，已跳过该编号的新导入")
+            if unmatched:
+                details.append(f"{unmatched} 张文件名未匹配 CharaDB 编号")
+            if failed:
+                details.append("读取失败：" + "；".join(failed[:5]))
+            _log("[GG CharaDB] " + "；".join(details))
+        return assets
+
+
+def _register_charadb_local_asset(
+    assets: dict, pose: dict, image: Path, thumb_dir: Path, force_thumb: bool = False
+) -> None:
+    """将本地原图与派生缩略图注册到原站 token，保留画廊索引编号不变。"""
+    angle = pose.get("angles", {}).get("front", {})
+    image_token = angle.get("img")
+    thumb_token = angle.get("thumb")
+    if not image_token or not thumb_token or not image.is_file():
+        return
+    thumb = thumb_dir / f"{image.stem}.jpg"
+    try:
+        if force_thumb or not thumb.is_file() or thumb.stat().st_mtime_ns < image.stat().st_mtime_ns:
+            _make_thumb(image, thumb)
+    except Exception as err:
+        _log(f"[GG CharaDB] 生成本地缩略图失败 {image.name}：{err}")
+        return
+    assets[("img", image_token)] = image
+    assets[("thumb", thumb_token)] = thumb
+
+
+def _charadb_aux_download_number(filename: str) -> Optional[int]:
+    """从文件名末尾读取 1～4 位序号；不要求必须是三位。"""
+    match = _CHARADB_AUX_DOWNLOAD_ID_RE.search(Path(filename).stem)
+    return int(match.group(1)) if match else None
+
+
+def _charadb_aux_natural_key(path: Path) -> tuple:
+    """按文件名中的数字自然排序，供无编号图从第 1 张顺序适配。"""
+    return tuple(
+        int(part) if part.isdigit() else part.casefold()
+        for part in re.split(r"(\d+)", path.name)
+    )
+
+
+def _charadb_aux_signature(lib: str) -> tuple:
+    try:
+        index_mtime = LIB_DIRS[lib]["index"].stat().st_mtime_ns
+    except OSError:
+        index_mtime = None
+    return (
+        index_mtime,
+        _charadb_folder_signature(charadb_aux_download_dir(lib)),
+        _charadb_folder_signature(charadb_aux_user_image_dir(lib)),
+    )
+
+
+def _charadb_aux_target_name(pose: dict, angle_key: str) -> str:
+    angle = pose["angles"][angle_key]
+    category = _charadb_safe_component(pose.get("cat"), "二次元素材")
+    name = _charadb_safe_component(pose.get("name"), pose.get("code", "素材"))
+    angle_label = "侧面" if angle_key == "side" else "正面"
+    code = _charadb_safe_component(pose.get("code"), "编号")
+    return f"{category}_{name}_{angle_label}_{code}"
+
+
+def _register_charadb_aux_named_asset(
+    assets: dict, image_token: str, thumb_token: str, image: Path, thumb_dir: Path
+) -> bool:
+    if not image.is_file() or not image_token or not thumb_token:
+        return False
+    thumb = thumb_dir / f"{Path(image_token).stem}.jpg"
+    try:
+        if not thumb.is_file() or thumb.stat().st_mtime_ns < image.stat().st_mtime_ns:
+            _make_thumb(image, thumb)
+    except Exception as err:
+        _log(f"[GG CharaDB] 生成本地缩略图失败 {image.name}：{err}")
+        return False
+    assets[("img", image_token)] = image
+    assets[("thumb", thumb_token)] = thumb
+    return True
+
+
+def _register_charadb_aux_asset(assets: dict, angle: dict, image: Path, thumb_dir: Path) -> None:
+    if not image.is_file():
+        return
+    _register_charadb_aux_named_asset(
+        assets, angle.get("img"), angle.get("thumb"), image, thumb_dir
+    )
+
+
+def _charadb_aux_fallback_record(lib: str, image: Path) -> tuple[dict, str, str]:
+    """为无法确定对应索引的图片建立保留原名的本地条目。"""
+    digest = hashlib.sha1(f"{lib}:{image.name}".encode("utf-8", "surrogatepass")).hexdigest()[:12]
+    suffix = image.suffix.lower()
+    image_token = f"local-{digest}{suffix}"
+    thumb_token = f"local-{digest}.webp"
+    record = {
+        "no": f"{lib}-local-{digest}",
+        "lib": lib,
+        "series": "unmatched",
+        "code": image.name,
+        "sourceId": None,
+        "sourceIndex": None,
+        "cat": "未匹配本地素材",
+        "name": image.name,
+        "nameJp": "",
+        "keywords": image.name,
+        "angles": {
+            "front": {
+                "img": image_token,
+                "thumb": thumb_token,
+                "downloadNumber": None,
+                "localName": image.name,
+            }
+        },
+        "label": image.name,
+        "source": "本地未匹配文件",
+    }
+    return record, image_token, thumb_token
+
+
+def charadb_aux_fallbacks(lib: str) -> list[dict]:
+    """返回无法可靠匹配的本地图片条目；名称保持原文件名。"""
+    if lib not in {"charadb_hair", "charadb_pose"}:
+        return []
+    _sync_charadb_aux_downloads(lib)
+    return list(_charadb_aux_fallback_cache.get(lib, []))
+
+
+def _sync_charadb_aux_downloads(lib: str, catalog: Optional[dict] = None) -> dict:
+    """按编号或安全的文件顺序导入 CharaDB 发型/动作图。"""
+    if lib not in {"charadb_hair", "charadb_pose"}:
+        return {}
+    with _charadb_import_lock:
+        download_dir = charadb_aux_download_dir(lib)
+        image_dir = charadb_aux_user_image_dir(lib)
+        thumb_dir = charadb_aux_user_thumb_dir(lib)
+        for folder in (download_dir, image_dir, thumb_dir):
+            folder.mkdir(parents=True, exist_ok=True)
+        guide = download_dir / "放入下载图片即可自动归类.txt"
+        if not guide.exists():
+            kind_name = "发型、发色、发饰与眼部素材" if lib == "charadb_hair" else "动作与姿势"
+            expected = "001-122" if lib == "charadb_hair" else "001-281"
+            guide_tmp = guide.with_name(f".{guide.name}.{uuid.uuid4().hex}.tmp")
+            try:
+                guide_tmp.write_text(
+                    f"把 CharaDB {kind_name}原图直接放入本目录。\n"
+                    f"文件名末尾可保留 1～4 位序号（如 -01.webp、_001.webp 或 O0001.webp；范围 {expected}）。\n"
+                    "如果整批文件没有序号，会按文件名自然排序从第 1 张开始适配；无法可靠对应的文件保留原名展示。\n"
+                    "插件会根据对应索引生成中文分类/名称副本和缩略图，画廊及节点自动使用本地图片。\n"
+                    "下载原图保留不动；原图、副本和缩略图都留在 ComfyUI 用户数据目录，不进入插件发行包。\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                os.replace(guide_tmp, guide)
+            except FileExistsError:
+                guide_tmp.unlink(missing_ok=True)
+            except OSError as err:
+                guide_tmp.unlink(missing_ok=True)
+                _log(f"[GG CharaDB] 写入下载目录说明失败：{err}")
+        if catalog is None:
+            catalog = _builtin(lib)
+        target_by_number = {}
+        target_by_name = {}
+        for pose in catalog.get("poses", []):
+            for angle_key, angle in pose.get("angles", {}).items():
+                number = angle.get("downloadNumber")
+                if isinstance(number, int) and number > 0:
+                    target_by_number[number] = (pose, angle_key, angle)
+                    target_by_name[f"{_charadb_aux_target_name(pose, angle_key)}{Path(angle['img']).suffix.lower()}"] = (pose, angle)
+
+        cached = _charadb_aux_import_cache.setdefault(lib, {"signature": None, "assets": {}})
+        signature = _charadb_aux_signature(lib)
+        if cached.get("signature") == signature:
+            assets = cached.get("assets", {})
+            if all(path.is_file() for path in assets.values()):
+                return assets
+
+        assets = {}
+        for name, (pose, angle) in target_by_name.items():
+            image = image_dir / name
+            if image.is_file():
+                _register_charadb_aux_asset(assets, angle, image, thumb_dir)
+
+        downloaded = []
+        try:
+            with os.scandir(download_dir) as entries:
+                downloaded = sorted(
+                    [
+                        Path(item.path)
+                        for item in entries
+                        if item.is_file() and Path(item.name).suffix.lower() in IMAGE_EXTS
+                    ],
+                    key=_charadb_aux_natural_key,
+                )
+        except OSError:
+            downloaded = []
+
+        grouped = {}
+        fallback_sources = []
+        unmatched = duplicates = imported = failed = 0
+        parsed = [(path, _charadb_aux_download_number(path.name)) for path in downloaded]
+        has_explicit_number = any(number is not None for _path, number in parsed)
+        if has_explicit_number:
+            for source, number in parsed:
+                if number not in target_by_number:
+                    fallback_sources.append(source)
+                    unmatched += 1
+                    continue
+                grouped.setdefault(number, []).append(source)
+        else:
+            # 全批没有编号时，文件名顺序就是唯一可复现的映射依据；从索引的 1 开始。
+            for number, source in zip(sorted(target_by_number), downloaded):
+                grouped[number] = [source]
+            fallback_sources.extend(downloaded[len(grouped):])
+            unmatched += len(fallback_sources)
+
+        for number, candidates in sorted(grouped.items()):
+            if len(candidates) != 1:
+                fallback_sources.extend(candidates)
+                duplicates += 1
+                continue
+            source = candidates[0]
+            pose, angle_key, angle = target_by_number[number]
+            try:
+                _validate_charadb_download(source)
+                filename = f"{_charadb_aux_target_name(pose, angle_key)}{source.suffix.lower()}"
+                destination = image_dir / filename
+                changed = _charadb_copy_original(source, destination)
+                imported += int(changed)
+                _register_charadb_aux_asset(assets, angle, destination, thumb_dir)
+            except Exception as err:
+                failed += 1
+                _log(f"[GG CharaDB] {source.name} 导入失败：{err}")
+
+        fallback_poses = []
+        for source in sorted(set(fallback_sources), key=_charadb_aux_natural_key):
+            try:
+                _validate_charadb_download(source)
+                record, image_token, thumb_token = _charadb_aux_fallback_record(lib, source)
+                if _register_charadb_aux_named_asset(
+                    assets, image_token, thumb_token, source, thumb_dir
+                ):
+                    fallback_poses.append(record)
+            except Exception as err:
+                failed += 1
+                _log(f"[GG CharaDB] {source.name} 保留原名展示失败：{err}")
+
+        _charadb_aux_fallback_cache[lib] = fallback_poses
+        cached["assets"] = assets
+        cached["signature"] = _charadb_aux_signature(lib)
+        if imported or unmatched or duplicates or failed:
+            kind_name = "发型/五官" if lib == "charadb_hair" else "动作"
+            _log(
+                f"[GG CharaDB {kind_name}] 本地可用 {sum(1 for kind, _ in assets if kind == 'img')} 张；"
+                f"新增/更新 {imported} 张中文副本；按顺序适配 {max(0, imported - len(fallback_poses))} 张；"
+                f"未匹配 {unmatched} 张（保留原名展示 {len(fallback_poses)} 张）；"
+                f"重复编号跳过 {duplicates} 组；失败 {failed} 张。"
+            )
+        return assets
+
+
+def user_imported_asset(lib: str, token: str, kind: str) -> Optional[Path]:
+    """返回远程图库 token 对应的用户本地图片 / 缩略图；没有则返回 None。"""
+    if kind not in {"img", "thumb"}:
+        return None
+    if lib == "charadb":
+        assets = _sync_charadb_downloads()
+    elif lib in {"charadb_hair", "charadb_pose"}:
+        # The index route synchronizes the drop folder once; visible gallery cards may
+        # then request hundreds of image/thumb routes. Reuse that map instead of
+        # rescanning both user folders for every single image request.
+        cached = _charadb_aux_import_cache.get(lib)
+        assets = cached.get("assets", {}) if cached else _sync_charadb_aux_downloads(lib)
+    else:
+        return None
+    path = assets.get((kind, Path(str(token or "")).name))
+    return path if path is not None and path.is_file() else None
 
 
 # ---------- 原始图自动转 WebP 并建索引（用户把图丢进库目录时）----------
@@ -506,6 +1294,8 @@ def auto_build(lib: str = "face") -> None:
     调用，保证「丢进图就能用、删了图就消失」。
     """
     cfg = _lib_cfg(lib)
+    if not cfg.get("auto_build", True):
+        return
     root = cfg["index"].parent  # 库根目录，如 faces/
     img_dir = cfg["img"]
     # 原始图目录在插件外面（用户数据区），升级覆盖插件也丢不了源图
@@ -603,6 +1393,8 @@ def _auto_managed(lib: str = "pose") -> bool:
     索引还不存在时返回 True：新库第一次建索引就该走自动流程。
     """
     cfg = _lib_cfg(lib)
+    if not cfg.get("auto_build", True):
+        return False
     if lib not in _auto_sig:
         try:
             data = json.loads(cfg["index"].read_text(encoding="utf-8"))
@@ -878,6 +1670,10 @@ def save_custom(filename: str, data: bytes, name=None, cat=None, angle=None, lib
 #   <插件>/inbox/pose/      丢这里 → 进姿态库「我的姿态」
 #   <插件>/inbox/garment/   丢这里 → 进服装库「我的服装」
 #   <插件>/inbox/face/      丢这里 → 进脸模库「我的脸模」
+#   <插件>/inbox/depth/     丢这里 → 进深度图库「我的深度图」
+#   <插件>/inbox/shisei/    丢这里 → 进历代服装库「我的历代服装」
+#   <插件>/inbox/anime/     丢这里 → 进动漫服装库「我的动漫服装」
+#   <插件>/inbox/charadb/   丢这里 → 进二次元服装库「我的二次元服装」
 #   <插件>/inbox/           直接丢根目录也行，按姿态库收（日志会写明）
 #
 # 图片、子文件夹（递归）、zip 都认；启动时或跑 tools/import_batch.py 时结算，
@@ -895,6 +1691,8 @@ _ANGLE_HINTS = {
     "正面": "front",
     "side": "side",
     "侧面": "side",
+    "back": "back",
+    "背面": "back",
     "high": "high",
     "俯视": "high",
     "top": "high",
@@ -911,14 +1709,18 @@ _INBOX_README = """把图包丢在这里，重启 ComfyUI 就自动进库
   inbox/pose/       → 姿态库「我的姿态」（可多视角）
   inbox/garment/    → 服装库「我的服装」
   inbox/face/       → 脸模库「我的脸模」
+  inbox/depth/      → 深度图库「我的深度图」
+  inbox/shisei/     → 中国历代服装库「我的历代服装」
+  inbox/anime/      → 动漫服装库「我的动漫服装」
+  inbox/charadb/    → 二次元服装库「我的二次元服装」
   inbox/            → 直接丢这里也行，按姿态库收
 
 认这些：单张图片、整个文件夹（会递归找图）、zip 压缩包。
 不认：其它文件（说明、txt）——原样留着，不会被删。
 
 文件名带视角后缀会自动识别，多视角合成同一个姿态：
-  姿势A_front.png + 姿势A_side.png  →  「姿势A」的正反两个视角
-支持的后缀：front / side / high / low / diag，或 正面 / 侧面 / 俯视 / 仰视 / 斜侧。
+  姿势A_front.png + 姿势A_side.png  →  「姿势A」的正面和侧面
+支持的后缀：front / side / high / low / diag / back，或 正面 / 侧面 / 俯视 / 仰视 / 斜侧 / 背面。
 
 结算完源文件会被搬走（进库），收件箱里不留副本。
 不用重启也能立刻结算：
@@ -1208,6 +2010,23 @@ def index(lib: str = "pose"):
     if _raw_pending(lib) or _img_pending(lib):
         auto_build(lib)
     base = _builtin(lib)
+    if lib == "charadb":
+        _sync_charadb_downloads(base)
+    elif lib in {"charadb_hair", "charadb_pose"}:
+        _sync_charadb_aux_downloads(lib, base)
+        fallback_poses = list(_charadb_aux_fallback_cache.get(lib, []))
+        if fallback_poses:
+            merged = dict(base)
+            merged["poses"] = fallback_poses + list(base.get("poses", []))
+            merged["series"] = [
+                {"key": "unmatched", "name": "未匹配本地素材", "nameJp": "", "short": "未匹配", "count": len(fallback_poses)}
+            ] + list(base.get("series", []))
+            merged["categories"] = [
+                {"key": "unmatched", "name": "未匹配本地素材", "count": len(fallback_poses)}
+            ] + list(base.get("categories", []))
+            merged["poseCount"] = len(merged["poses"])
+            merged["imageCount"] = sum(len(p.get("angles", {})) for p in merged["poses"])
+            base = merged
     _scan_custom(lib)
     custom_poses = _custom_cache.setdefault(lib, {}).get("poses", [])
     if not custom_poses:
@@ -1333,10 +2152,10 @@ def pool(series_name=None, category=ALL, lib: str = "pose"):
 
 
 def pick_angle(pose, angle_label, rng):
-    """把角度下拉解析成具体视角；选「随机视角」时在该姿态可用的视角里抽。"""
+    """把角度下拉解析成具体视角；选「随机视角」时只从该条目实际有图的视角抽。"""
     if angle_label == RANDOM_ANGLE:
-        return rng.choice([key for key in ANGLE_LABELS if key in pose["angles"]])
-    # 该库角度标签（如「正面」）必然在全局 ANGLE_LABELS 里，直接映射；映射不到则兜底正面
+        available = list(pose.get("angles", {}))
+        return rng.choice(available or ["front"])
     return LABEL_TO_ANGLE.get(angle_label, "front")
 
 
@@ -1351,11 +2170,19 @@ def resolve(pose, angle_key):
         entry = pose["angles"].get(key)
         if not entry:
             continue
+        if cfg.get("remote_images") and not custom:
+            local = user_imported_asset(lib, entry.get("img", ""), "img")
+            if local is not None:
+                return pose, key, local
+            url = entry.get("url")
+            if _external_url_allowed(lib, url, "original"):
+                return pose, key, url
+            continue
         path = base / entry["img"]
         if path.is_file():
             return pose, key, path
-    folder = f"poses/{lib}/custom" if custom else f"poses/{lib}"
+    folder = str(base) if cfg.get("external") else (f"poses/{lib}/custom" if custom else f"poses/{lib}")
     raise FileNotFoundError(
         f"姿态图文件缺失：{pose['no']}（找过 {angle_key}、正面等角度）。\n"
-        f"请确认 {folder} 里的原图还在；内置库重新复制后要再跑一次对应的 build 脚本。"
+        f"请确认 {folder} 里的原图还在；深度图库可重新运行 tools/import_depth_db.py 建立映射。"
     )

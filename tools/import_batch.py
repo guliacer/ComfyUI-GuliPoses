@@ -12,8 +12,8 @@
 
 认：单张图片、文件夹（递归找图）、zip 压缩包。
 文件名带视角后缀会自动识别，多视角合成同一个姿态：
-    姿势A_front.png + 姿势A_side.png → 「姿势A」两个视角
-支持 front / side / high / low / diag，或 正面 / 侧面 / 俯视 / 仰视 / 斜侧。
+    姿势A_front.png + 姿势A_side.png → 「姿势A」的正面和侧面
+支持 front / side / high / low / diag / back，或 正面 / 侧面 / 俯视 / 仰视 / 斜侧 / 背面。
 
 不会覆盖已有图：重名自动加 (2)。
 """
@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pose_db  # noqa: E402
 
-LIBS = {"pose": "姿态库", "garment": "服装库", "face": "脸模库"}
+LIBS = {"pose": "姿态库", "garment": "服装库", "face": "脸模库", "depth": "深度图库", "shisei": "中国历代服装库", "anime": "动漫服装库", "charadb": "二次元服装库"}
 
 
 def collect(paths: list[str]) -> list[tuple[str, bytes]]:

@@ -1,0 +1,8 @@
+Anime Costume catalog notice
+============================
+
+The bundled index is metadata only. Original previews and images are requested directly from https://ai-costume-anime-gallery.pages.dev/; this repository and its release archive do not mirror those images.
+
+The Chinese catalog rows are synchronized from anhao/ai-pose-gallery-zh at the pinned revision recorded in data/extra-costume-sources.json. The original gallery is by ギア (@giaaibusi). The source project documentation records that the image data is not covered by its code license and may not be redistributed, reposted, or resold; it also records restrictions on certain uses. Consult the current source-site terms before use.
+
+The root MIT license applies only to this plugin's code and does not grant rights to third-party images or catalog data.

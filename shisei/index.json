@@ -1,0 +1,1805 @@
+{
+  "generated": "2026-11-27 15:00:33",
+  "source": "Shisei / wquguru · CC0 1.0 Universal",
+  "lib": "shisei",
+  "poseCount": 57,
+  "imageCount": 227,
+  "angles": [
+    {
+      "key": "front",
+      "label": "正面"
+    },
+    {
+      "key": "diag",
+      "label": "斜侧"
+    },
+    {
+      "key": "side",
+      "label": "侧面"
+    },
+    {
+      "key": "back",
+      "label": "背面"
+    }
+  ],
+  "series": [
+    {
+      "key": "shang",
+      "name": "商",
+      "nameJp": "商",
+      "short": "商",
+      "count": 2
+    },
+    {
+      "key": "han",
+      "name": "汉",
+      "nameJp": "汉",
+      "short": "汉",
+      "count": 4
+    },
+    {
+      "key": "wei_jin",
+      "name": "魏晋",
+      "nameJp": "魏晋",
+      "short": "魏晋",
+      "count": 4
+    },
+    {
+      "key": "tang",
+      "name": "唐",
+      "nameJp": "唐",
+      "short": "唐",
+      "count": 6
+    },
+    {
+      "key": "song",
+      "name": "宋",
+      "nameJp": "宋",
+      "short": "宋",
+      "count": 8
+    },
+    {
+      "key": "yuan",
+      "name": "元",
+      "nameJp": "元",
+      "short": "元",
+      "count": 2
+    },
+    {
+      "key": "ming",
+      "name": "明",
+      "nameJp": "明",
+      "short": "明",
+      "count": 14
+    },
+    {
+      "key": "qing",
+      "name": "清",
+      "nameJp": "清",
+      "short": "清",
+      "count": 6
+    },
+    {
+      "key": "republic",
+      "name": "民国",
+      "nameJp": "民国",
+      "short": "民国",
+      "count": 8
+    },
+    {
+      "key": "wedding",
+      "name": "婚服",
+      "nameJp": "婚服",
+      "short": "婚服",
+      "count": 3
+    }
+  ],
+  "poses": [
+    {
+      "no": "shisei-C001",
+      "series": "shang",
+      "code": "SHS-0001",
+      "cat": "男装",
+      "name": "商 · 上衣下裳·蔽膝（黄褐）",
+      "nameJp": "商 · 上衣下裳·蔽膝（黄褐）",
+      "keywords": "商 男装 a Shang-dynasty Chinese men's yichang ensemble: a hip-length upper garment whose hem ends at the hip line, with slim straight tube sleeves and a cross collar, in yellow-brown silk with black woven borders at the collar and cuffs; a separate black pleated lower skirt reaching the ankle; a rectangular bixi knee-cover panel in yellow-brown hanging from a wide sash belt at the front centre down to the knees",
+      "angles": {
+        "front": {
+          "img": "costume_C001_front.webp",
+          "thumb": "costume_C001_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C001_diag.webp",
+          "thumb": "costume_C001_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C001_side.webp",
+          "thumb": "costume_C001_side.jpg"
+        },
+        "back": {
+          "img": "costume_C001_back.webp",
+          "thumb": "costume_C001_back.jpg"
+        }
+      },
+      "label": "商 · 上衣下裳·蔽膝（黄褐） SHS-0001",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C002",
+      "series": "shang",
+      "code": "SHS-0002",
+      "cat": "男装",
+      "name": "商 · 上衣下裳·蔽膝（赭红）",
+      "nameJp": "商 · 上衣下裳·蔽膝（赭红）",
+      "keywords": "商 男装 a Shang-dynasty Chinese men's yichang ensemble: a hip-length upper garment whose hem ends at the hip line, with slim straight tube sleeves and a cross collar, in cinnabar-red silk with black woven borders at the collar and cuffs; a separate black pleated lower skirt reaching the ankle; a rectangular bixi knee-cover panel in cinnabar-red hanging from a wide sash belt at the front centre down to the knees",
+      "angles": {
+        "front": {
+          "img": "costume_C002_front.webp",
+          "thumb": "costume_C002_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C002_diag.webp",
+          "thumb": "costume_C002_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C002_side.webp",
+          "thumb": "costume_C002_side.jpg"
+        },
+        "back": {
+          "img": "costume_C002_back.webp",
+          "thumb": "costume_C002_back.jpg"
+        }
+      },
+      "label": "商 · 上衣下裳·蔽膝（赭红） SHS-0002",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C003",
+      "series": "han",
+      "code": "SHS-0003",
+      "cat": "女装",
+      "name": "汉 · 曲裾深衣（赭褐）",
+      "nameJp": "汉 · 曲裾深衣（赭褐）",
+      "keywords": "汉 女装 a Western-Han Chinese women's quju shenyi: a one-piece floor-length robe with a cross collar and wide sleeves that narrow at the cuffs, in deep red-brown silk with wide black borders on the collar, cuffs, hem and the wrapped front edge; the extended front panel is a flat tailored panel, not loose draped cloth: it wraps tightly around the body in a spiral, so its bordered edge runs as a crisp diagonal line from the waist around the lower body toward the back; a narrow black belt",
+      "angles": {
+        "front": {
+          "img": "costume_C003_front.webp",
+          "thumb": "costume_C003_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C003_diag.webp",
+          "thumb": "costume_C003_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C003_side.webp",
+          "thumb": "costume_C003_side.jpg"
+        },
+        "back": {
+          "img": "costume_C003_back.webp",
+          "thumb": "costume_C003_back.jpg"
+        }
+      },
+      "label": "汉 · 曲裾深衣（赭褐） SHS-0003",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C004",
+      "series": "han",
+      "code": "SHS-0004",
+      "cat": "女装",
+      "name": "汉 · 曲裾深衣（青绿）",
+      "nameJp": "汉 · 曲裾深衣（青绿）",
+      "keywords": "汉 女装 a Western-Han Chinese women's quju shenyi: a one-piece floor-length robe with a cross collar and wide sleeves that narrow at the cuffs, in muted teal silk with wide vermilion borders on the collar, cuffs, hem and the wrapped front edge; the extended front panel is a flat tailored panel, not loose draped cloth: it wraps tightly around the body in a spiral, so its bordered edge runs as a crisp diagonal line from the waist around the lower body toward the back; a narrow vermilion belt",
+      "angles": {
+        "front": {
+          "img": "costume_C004_front.webp",
+          "thumb": "costume_C004_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C004_diag.webp",
+          "thumb": "costume_C004_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C004_side.webp",
+          "thumb": "costume_C004_side.jpg"
+        },
+        "back": {
+          "img": "costume_C004_back.webp",
+          "thumb": "costume_C004_back.jpg"
+        }
+      },
+      "label": "汉 · 曲裾深衣（青绿） SHS-0004",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C005",
+      "series": "han",
+      "code": "SHS-0005",
+      "cat": "男装",
+      "name": "汉 · 直裾深衣（玄色）",
+      "nameJp": "汉 · 直裾深衣（玄色）",
+      "keywords": "汉 男装 a Han-dynasty Chinese men's zhiju shenyi: a one-piece robe to the ankle in black silk with a cross collar, wide sleeves narrowing at the cuffs, the front overlap falling straight and vertical down the side of the body (no spiral wrap), wide vermilion borders on the collar, cuffs, front edge and hem, and a sash belt",
+      "angles": {
+        "front": {
+          "img": "costume_C005_front.webp",
+          "thumb": "costume_C005_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C005_diag.webp",
+          "thumb": "costume_C005_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C005_side.webp",
+          "thumb": "costume_C005_side.jpg"
+        },
+        "back": {
+          "img": "costume_C005_back.webp",
+          "thumb": "costume_C005_back.jpg"
+        }
+      },
+      "label": "汉 · 直裾深衣（玄色） SHS-0005",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C006",
+      "series": "han",
+      "code": "SHS-0006",
+      "cat": "男装",
+      "name": "汉 · 直裾深衣（褐色）",
+      "nameJp": "汉 · 直裾深衣（褐色）",
+      "keywords": "汉 男装 a Han-dynasty Chinese men's zhiju shenyi: a one-piece robe to the ankle in warm brown silk with a cross collar, wide sleeves narrowing at the cuffs, the front overlap falling straight and vertical down the side of the body (no spiral wrap), wide black borders on the collar, cuffs, front edge and hem, and a sash belt",
+      "angles": {
+        "front": {
+          "img": "costume_C006_front.webp",
+          "thumb": "costume_C006_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C006_diag.webp",
+          "thumb": "costume_C006_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C006_side.webp",
+          "thumb": "costume_C006_side.jpg"
+        },
+        "back": {
+          "img": "costume_C006_back.webp",
+          "thumb": "costume_C006_back.jpg"
+        }
+      },
+      "label": "汉 · 直裾深衣（褐色） SHS-0006",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C008",
+      "series": "wei_jin",
+      "code": "SHS-0008",
+      "cat": "女装",
+      "name": "魏晋 · 大袖衫·间色裙（天青·墨蓝）",
+      "nameJp": "魏晋 · 大袖衫·间色裙（天青·墨蓝）",
+      "keywords": "魏晋 女装 a Wei-Jin Chinese women's ensemble: a pale sky-blue silk open-front daxiu shan coat with very wide sleeves and parallel collar bands, worn over a short cross-collar jacket, and a high-waisted floor-length jianse skirt made of alternating vertical stripes of ink-blue and ivory panels, tied with a narrow sash at the high waist",
+      "angles": {
+        "front": {
+          "img": "costume_C008_front.webp",
+          "thumb": "costume_C008_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C008_diag.webp",
+          "thumb": "costume_C008_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C008_side.webp",
+          "thumb": "costume_C008_side.jpg"
+        },
+        "back": {
+          "img": "costume_C008_back.webp",
+          "thumb": "costume_C008_back.jpg"
+        }
+      },
+      "label": "魏晋 · 大袖衫·间色裙（天青·墨蓝） SHS-0008",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C009",
+      "series": "wei_jin",
+      "code": "SHS-0009",
+      "cat": "女装",
+      "name": "魏晋 · 杂裾垂髾服（白·墨蓝）",
+      "nameJp": "魏晋 · 杂裾垂髾服（白·墨蓝）",
+      "keywords": "魏晋 女装 a Wei-Jin Chinese women's zaju chuishao fu: a white cross-collar jacket with very wide sleeves, a long ink-blue skirt to the floor, and around the waist a ring of many pointed triangular red cloth tabs hanging below the belt in layers like swallowtails, with long narrow red ribbons hanging from under the tabs down toward the hem",
+      "angles": {
+        "front": {
+          "img": "costume_C009_front.webp",
+          "thumb": "costume_C009_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C009_diag.webp",
+          "thumb": "costume_C009_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C009_side.webp",
+          "thumb": "costume_C009_side.jpg"
+        },
+        "back": {
+          "img": "costume_C009_back.webp",
+          "thumb": "costume_C009_back.jpg"
+        }
+      },
+      "label": "魏晋 · 杂裾垂髾服（白·墨蓝） SHS-0009",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C010",
+      "series": "wei_jin",
+      "code": "SHS-0010",
+      "cat": "男装",
+      "name": "魏晋 · 褒衣博带（月白）",
+      "nameJp": "魏晋 · 褒衣博带（月白）",
+      "keywords": "魏晋 男装 a Wei-Jin Chinese scholar's robe in the baoyi bodai style: a loose, voluminous moon-white ramie cross-collar robe to the ankle with enormous wide sleeves hanging low, worn with a very wide black sash belt tied at the natural waist with long hanging ends",
+      "angles": {
+        "front": {
+          "img": "costume_C010_front.webp",
+          "thumb": "costume_C010_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C010_diag.webp",
+          "thumb": "costume_C010_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C010_side.webp",
+          "thumb": "costume_C010_side.jpg"
+        },
+        "back": {
+          "img": "costume_C010_back.webp",
+          "thumb": "costume_C010_back.jpg"
+        }
+      },
+      "label": "魏晋 · 褒衣博带（月白） SHS-0010",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C011",
+      "series": "wei_jin",
+      "code": "SHS-0011",
+      "cat": "男装",
+      "name": "魏晋 · 褒衣博带（苍灰）",
+      "nameJp": "魏晋 · 褒衣博带（苍灰）",
+      "keywords": "魏晋 男装 a Wei-Jin Chinese scholar's robe in the baoyi bodai style: a loose, voluminous slate-grey silk cross-collar robe to the ankle with enormous wide sleeves hanging low, worn with a very wide deep indigo sash belt tied at the natural waist with long hanging ends",
+      "angles": {
+        "front": {
+          "img": "costume_C011_front.webp",
+          "thumb": "costume_C011_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C011_diag.webp",
+          "thumb": "costume_C011_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C011_side.webp",
+          "thumb": "costume_C011_side.jpg"
+        },
+        "back": {
+          "img": "costume_C011_back.webp",
+          "thumb": "costume_C011_back.jpg"
+        }
+      },
+      "label": "魏晋 · 褒衣博带（苍灰） SHS-0011",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C012",
+      "series": "tang",
+      "code": "SHS-0012",
+      "cat": "女装",
+      "name": "唐 · 齐胸襦裙（石榴红）",
+      "nameJp": "唐 · 齐胸襦裙（石榴红）",
+      "keywords": "唐 女装 a Tang-dynasty Chinese women's qixiong ruqun: a pomegranate-red silk skirt whose top band sits HIGH ON THE CHEST, above the bust, just below the collarbones, tied with a matching sash knotted at the centre front of the chest; the skirt falls straight to the floor and covers the body of a short ivory-white jacket, so of the jacket mainly the cross collar above the skirt band and the two narrow sleeves remain visible; a long pale celadon-green sheer silk pibo shawl draped across the back and hanging over both sleeves. No sash or skirt band at the waist, no frog buttons",
+      "angles": {
+        "front": {
+          "img": "costume_C012_front.webp",
+          "thumb": "costume_C012_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C012_diag.webp",
+          "thumb": "costume_C012_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C012_side.webp",
+          "thumb": "costume_C012_side.jpg"
+        },
+        "back": {
+          "img": "costume_C012_back.webp",
+          "thumb": "costume_C012_back.jpg"
+        }
+      },
+      "label": "唐 · 齐胸襦裙（石榴红） SHS-0012",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C013",
+      "series": "tang",
+      "code": "SHS-0013",
+      "cat": "女装",
+      "name": "唐 · 齐胸襦裙（藕荷）",
+      "nameJp": "唐 · 齐胸襦裙（藕荷）",
+      "keywords": "唐 女装 a Tang-dynasty Chinese women's qixiong ruqun: a dusty lotus-pink silk skirt whose top band sits HIGH ON THE CHEST, above the bust, just below the collarbones, tied with a matching sash knotted at the centre front of the chest; the skirt falls straight to the floor and covers the body of a short pale moon-white jacket, so of the jacket mainly the cross collar above the skirt band and the two narrow sleeves remain visible; a long light lilac sheer silk pibo shawl draped across the back and hanging over both sleeves. No sash or skirt band at the waist, no frog buttons",
+      "angles": {
+        "front": {
+          "img": "costume_C013_front.webp",
+          "thumb": "costume_C013_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C013_diag.webp",
+          "thumb": "costume_C013_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C013_side.webp",
+          "thumb": "costume_C013_side.jpg"
+        },
+        "back": {
+          "img": "costume_C013_back.webp",
+          "thumb": "costume_C013_back.jpg"
+        }
+      },
+      "label": "唐 · 齐胸襦裙（藕荷） SHS-0013",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C016",
+      "series": "tang",
+      "code": "SHS-0016",
+      "cat": "男装",
+      "name": "唐 · 圆领袍（赭黄）",
+      "nameJp": "唐 · 圆领袍（赭黄）",
+      "keywords": "唐 男装 a Tang-dynasty Chinese men's yuanlingpao: a round-collar robe in ochre-yellow silk twill closing on the wearer's right side with the overlap fastened at the right shoulder, narrow tight sleeves, side slits from the hip down, length to mid-calf, a black leather belt with small square metal plaques at the waist, and black knee-high leather boots",
+      "angles": {
+        "front": {
+          "img": "costume_C016_front.webp",
+          "thumb": "costume_C016_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C016_diag.webp",
+          "thumb": "costume_C016_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C016_side.webp",
+          "thumb": "costume_C016_side.jpg"
+        },
+        "back": {
+          "img": "costume_C016_back.webp",
+          "thumb": "costume_C016_back.jpg"
+        }
+      },
+      "label": "唐 · 圆领袍（赭黄） SHS-0016",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C017",
+      "series": "tang",
+      "code": "SHS-0017",
+      "cat": "男装",
+      "name": "唐 · 圆领袍（绯红）",
+      "nameJp": "唐 · 圆领袍（绯红）",
+      "keywords": "唐 男装 a Tang-dynasty Chinese men's yuanlingpao: a round-collar robe in crimson-red silk twill closing on the wearer's right side with the overlap fastened at the right shoulder, narrow tight sleeves, side slits from the hip down, length to mid-calf, a black leather belt with small square metal plaques at the waist, and black knee-high leather boots",
+      "angles": {
+        "front": {
+          "img": "costume_C017_front.webp",
+          "thumb": "costume_C017_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C017_diag.webp",
+          "thumb": "costume_C017_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C017_side.webp",
+          "thumb": "costume_C017_side.jpg"
+        },
+        "back": {
+          "img": "costume_C017_back.webp",
+          "thumb": "costume_C017_back.jpg"
+        }
+      },
+      "label": "唐 · 圆领袍（绯红） SHS-0017",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C018",
+      "series": "tang",
+      "code": "SHS-0018",
+      "cat": "女装",
+      "name": "唐 · 大袖衫礼服（金纱·绛红）",
+      "nameJp": "唐 · 大袖衫礼服（金纱·绛红）",
+      "keywords": "唐 女装 a late-Tang Chinese women's formal ensemble: a long pale gold sheer gauze daxiu shan with enormous wide sleeves reaching below the knee, worn open over a deep crimson qixiong skirt tied high on the chest, and a long sea-green pibo shawl draped over the arms; the inner skirt is visible through the sheer outer gauze",
+      "angles": {
+        "front": {
+          "img": "costume_C018_front.webp",
+          "thumb": "costume_C018_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C018_diag.webp",
+          "thumb": "costume_C018_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C018_side.webp",
+          "thumb": "costume_C018_side.jpg"
+        },
+        "back": {
+          "img": "costume_C018_back.webp",
+          "thumb": "costume_C018_back.jpg"
+        }
+      },
+      "label": "唐 · 大袖衫礼服（金纱·绛红） SHS-0018",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C019",
+      "series": "tang",
+      "code": "SHS-0019",
+      "cat": "女装",
+      "name": "唐 · 大袖衫礼服（青纱·月白）",
+      "nameJp": "唐 · 大袖衫礼服（青纱·月白）",
+      "keywords": "唐 女装 a late-Tang Chinese women's formal ensemble: a long pale blue sheer gauze daxiu shan with enormous wide sleeves reaching below the knee, worn open over a moon-white qixiong skirt tied high on the chest, and a long soft lavender pibo shawl draped over the arms; the inner skirt is visible through the sheer outer gauze",
+      "angles": {
+        "front": {
+          "img": "costume_C019_front.webp",
+          "thumb": "costume_C019_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C019_diag.webp",
+          "thumb": "costume_C019_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C019_side.webp",
+          "thumb": "costume_C019_side.jpg"
+        },
+        "back": {
+          "img": "costume_C019_back.webp",
+          "thumb": "costume_C019_back.jpg"
+        }
+      },
+      "label": "唐 · 大袖衫礼服（青纱·月白） SHS-0019",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C020",
+      "series": "song",
+      "code": "SHS-0020",
+      "cat": "女装",
+      "name": "宋 · 褙子·抹胸·宋裤（月白）",
+      "nameJp": "宋 · 褙子·抹胸·宋裤（月白）",
+      "keywords": "宋 女装 a Song-dynasty Chinese women's ensemble: a knee-length moon-white silk beizi coat with a straight parallel collar band running down both front edges, worn open at the front with no fastening, narrow sleeves, long side slits from the hip down, plain solid collar bands with no embroidery; underneath a pale pink wrapped mo-xiong chest band and pale grey-blue straight wide-leg trousers that fall loose and straight to the ankle, not gathered or cuffed at the ankle",
+      "angles": {
+        "front": {
+          "img": "costume_C020_front.webp",
+          "thumb": "costume_C020_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C020_diag.webp",
+          "thumb": "costume_C020_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C020_side.webp",
+          "thumb": "costume_C020_side.jpg"
+        },
+        "back": {
+          "img": "costume_C020_back.webp",
+          "thumb": "costume_C020_back.jpg"
+        }
+      },
+      "label": "宋 · 褙子·抹胸·宋裤（月白） SHS-0020",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C021",
+      "series": "song",
+      "code": "SHS-0021",
+      "cat": "女装",
+      "name": "宋 · 褙子·抹胸·宋裤（天水碧）",
+      "nameJp": "宋 · 褙子·抹胸·宋裤（天水碧）",
+      "keywords": "宋 女装 a Song-dynasty Chinese women's ensemble: a knee-length pale celadon-green silk beizi coat with a straight parallel collar band running down both front edges, worn open at the front with no fastening, narrow sleeves, long side slits from the hip down, plain solid collar bands with no embroidery; underneath a ivory wrapped mo-xiong chest band and light beige straight wide-leg trousers that fall loose and straight to the ankle, not gathered or cuffed at the ankle",
+      "angles": {
+        "front": {
+          "img": "costume_C021_front.webp",
+          "thumb": "costume_C021_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C021_diag.webp",
+          "thumb": "costume_C021_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C021_side.webp",
+          "thumb": "costume_C021_side.jpg"
+        },
+        "back": {
+          "img": "costume_C021_back.webp",
+          "thumb": "costume_C021_back.jpg"
+        }
+      },
+      "label": "宋 · 褙子·抹胸·宋裤（天水碧） SHS-0021",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C022",
+      "series": "song",
+      "code": "SHS-0022",
+      "cat": "女装",
+      "name": "宋 · 交领短衫·百迭裙（檀色）",
+      "nameJp": "宋 · 交领短衫·百迭裙（檀色）",
+      "keywords": "宋 女装 a Song-dynasty Chinese women's ensemble: a hip-length dusty rosewood-pink cross-collar short jacket with narrow sleeves, worn over a floor-length pale beige baidie skirt made of many fine narrow knife pleats all around, tied at the natural waist with a narrow sash",
+      "angles": {
+        "front": {
+          "img": "costume_C022_front.webp",
+          "thumb": "costume_C022_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C022_diag.webp",
+          "thumb": "costume_C022_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C022_side.webp",
+          "thumb": "costume_C022_side.jpg"
+        },
+        "back": {
+          "img": "costume_C022_back.webp",
+          "thumb": "costume_C022_back.jpg"
+        }
+      },
+      "label": "宋 · 交领短衫·百迭裙（檀色） SHS-0022",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C023",
+      "series": "song",
+      "code": "SHS-0023",
+      "cat": "女装",
+      "name": "宋 · 交领短衫·百迭裙（缥青）",
+      "nameJp": "宋 · 交领短衫·百迭裙（缥青）",
+      "keywords": "宋 女装 a Song-dynasty Chinese women's ensemble: a hip-length light indigo-blue cross-collar short jacket with narrow sleeves, worn over a floor-length ivory baidie skirt made of many fine narrow knife pleats all around, tied at the natural waist with a narrow sash",
+      "angles": {
+        "front": {
+          "img": "costume_C023_front.webp",
+          "thumb": "costume_C023_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C023_diag.webp",
+          "thumb": "costume_C023_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C023_side.webp",
+          "thumb": "costume_C023_side.jpg"
+        },
+        "back": {
+          "img": "costume_C023_back.webp",
+          "thumb": "costume_C023_back.jpg"
+        }
+      },
+      "label": "宋 · 交领短衫·百迭裙（缥青） SHS-0023",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C024",
+      "series": "song",
+      "code": "SHS-0024",
+      "cat": "男装",
+      "name": "宋 · 直裰（茶褐）",
+      "nameJp": "宋 · 直裰（茶褐）",
+      "keywords": "宋 男装 a Song-dynasty Chinese men's zhiduo: a long tea-brown cross-collar robe to the ankle with wide sleeves, a centre back seam, closed sides with no slits, a contrasting black collar band, a narrow sash belt, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C024_front.webp",
+          "thumb": "costume_C024_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C024_diag.webp",
+          "thumb": "costume_C024_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C024_side.webp",
+          "thumb": "costume_C024_side.jpg"
+        },
+        "back": {
+          "img": "costume_C024_back.webp",
+          "thumb": "costume_C024_back.jpg"
+        }
+      },
+      "label": "宋 · 直裰（茶褐） SHS-0024",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C025",
+      "series": "song",
+      "code": "SHS-0025",
+      "cat": "男装",
+      "name": "宋 · 直裰（鸦青）",
+      "nameJp": "宋 · 直裰（鸦青）",
+      "keywords": "宋 男装 a Song-dynasty Chinese men's zhiduo: a long deep raven-blue cross-collar robe to the ankle with wide sleeves, a centre back seam, closed sides with no slits, a contrasting white collar band, a narrow sash belt, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C025_front.webp",
+          "thumb": "costume_C025_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C025_diag.webp",
+          "thumb": "costume_C025_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C025_side.webp",
+          "thumb": "costume_C025_side.jpg"
+        },
+        "back": {
+          "img": "costume_C025_back.webp",
+          "thumb": "costume_C025_back.jpg"
+        }
+      },
+      "label": "宋 · 直裰（鸦青） SHS-0025",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C026",
+      "series": "song",
+      "code": "SHS-0026",
+      "cat": "男装",
+      "name": "宋 · 襕衫（白·皂缘）",
+      "nameJp": "宋 · 襕衫（白·皂缘）",
+      "keywords": "宋 男装 a Song-dynasty Chinese scholar's lanshan: a off-white round-collar robe with wide sleeves, a horizontal black lan band sewn across the lower robe at knee height, a black border at the cuffs and hem, a narrow belt, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C026_front.webp",
+          "thumb": "costume_C026_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C026_diag.webp",
+          "thumb": "costume_C026_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C026_side.webp",
+          "thumb": "costume_C026_side.jpg"
+        },
+        "back": {
+          "img": "costume_C026_back.webp",
+          "thumb": "costume_C026_back.jpg"
+        }
+      },
+      "label": "宋 · 襕衫（白·皂缘） SHS-0026",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C027",
+      "series": "song",
+      "code": "SHS-0027",
+      "cat": "男装",
+      "name": "宋 · 襕衫（蓝·皂缘）",
+      "nameJp": "宋 · 襕衫（蓝·皂缘）",
+      "keywords": "宋 男装 a Song-dynasty Chinese scholar's lanshan: a mid blue round-collar robe with wide sleeves, a horizontal black lan band sewn across the lower robe at knee height, a black border at the cuffs and hem, a narrow belt, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C027_front.webp",
+          "thumb": "costume_C027_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C027_diag.webp",
+          "thumb": "costume_C027_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C027_side.webp",
+          "thumb": "costume_C027_side.jpg"
+        },
+        "back": {
+          "img": "costume_C027_back.webp",
+          "thumb": "costume_C027_back.jpg"
+        }
+      },
+      "label": "宋 · 襕衫（蓝·皂缘） SHS-0027",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C028",
+      "series": "yuan",
+      "code": "SHS-0028",
+      "cat": "男装",
+      "name": "元 · 质孙服（宝蓝）",
+      "nameJp": "元 · 质孙服（宝蓝）",
+      "keywords": "元 男装 a Yuan-dynasty Mongol men's jisun robe: a deep blue silk robe with a cross collar and narrow tight sleeves, a fitted upper body, the waist sewn with a wide band of many fine horizontal pleats, below it a full densely pleated skirt to mid-calf, a gold woven border on the collar, and black leather boots",
+      "angles": {
+        "front": {
+          "img": "costume_C028_front.webp",
+          "thumb": "costume_C028_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C028_diag.webp",
+          "thumb": "costume_C028_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C028_side.webp",
+          "thumb": "costume_C028_side.jpg"
+        },
+        "back": {
+          "img": "costume_C028_back.webp",
+          "thumb": "costume_C028_back.jpg"
+        }
+      },
+      "label": "元 · 质孙服（宝蓝） SHS-0028",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C029",
+      "series": "yuan",
+      "code": "SHS-0029",
+      "cat": "男装",
+      "name": "元 · 质孙服（驼褐）",
+      "nameJp": "元 · 质孙服（驼褐）",
+      "keywords": "元 男装 a Yuan-dynasty Mongol men's jisun robe: a camel-brown silk robe with a cross collar and narrow tight sleeves, a fitted upper body, the waist sewn with a wide band of many fine horizontal pleats, below it a full densely pleated skirt to mid-calf, a gold woven border on the collar, and black leather boots",
+      "angles": {
+        "front": {
+          "img": "costume_C029_front.webp",
+          "thumb": "costume_C029_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C029_diag.webp",
+          "thumb": "costume_C029_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C029_side.webp",
+          "thumb": "costume_C029_side.jpg"
+        },
+        "back": {
+          "img": "costume_C029_back.webp",
+          "thumb": "costume_C029_back.jpg"
+        }
+      },
+      "label": "元 · 质孙服（驼褐） SHS-0029",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C030",
+      "series": "ming",
+      "code": "SHS-0030",
+      "cat": "女装",
+      "name": "明 · 竖领长袄·马面裙（靛蓝·朱红）",
+      "nameJp": "明 · 竖领长袄·马面裙（靛蓝·朱红）",
+      "keywords": "明 女装 a Ming-dynasty Chinese women's ensemble: a mid-thigh-length deep indigo-blue silk long jacket with a standing collar and a diagonal right-side front opening, fastened by two pairs of small round gold metal ball buttons placed ON the standing collar itself (not frog toggles, not on the shoulder); pipa sleeves that are wide and softly rounded along the lower edge and taper to a narrow cuff without any gathered band (not puffed balloon sleeves); worn over a floor-length deep red mamianqun horse-face skirt with a flat smooth front panel, pleats only on the sides, and a single gold woven border band near the hem",
+      "angles": {
+        "front": {
+          "img": "costume_C030_front.webp",
+          "thumb": "costume_C030_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C030_diag.webp",
+          "thumb": "costume_C030_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C030_side.webp",
+          "thumb": "costume_C030_side.jpg"
+        },
+        "back": {
+          "img": "costume_C030_back.webp",
+          "thumb": "costume_C030_back.jpg"
+        }
+      },
+      "label": "明 · 竖领长袄·马面裙（靛蓝·朱红） SHS-0030",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C031",
+      "series": "ming",
+      "code": "SHS-0031",
+      "cat": "女装",
+      "name": "明 · 竖领长袄·马面裙（藕粉·松绿）",
+      "nameJp": "明 · 竖领长袄·马面裙（藕粉·松绿）",
+      "keywords": "明 女装 a Ming-dynasty Chinese women's ensemble: a mid-thigh-length dusty rose-pink silk long jacket with a standing collar and a diagonal right-side front opening, fastened by two pairs of small round gold metal ball buttons placed ON the standing collar itself (not frog toggles, not on the shoulder); pipa sleeves that are wide and softly rounded along the lower edge and taper to a narrow cuff without any gathered band (not puffed balloon sleeves); worn over a floor-length pine-green mamianqun horse-face skirt with a flat smooth front panel, pleats only on the sides, and a single gold woven border band near the hem",
+      "angles": {
+        "front": {
+          "img": "costume_C031_front.webp",
+          "thumb": "costume_C031_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C031_diag.webp",
+          "thumb": "costume_C031_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C031_side.webp",
+          "thumb": "costume_C031_side.jpg"
+        },
+        "back": {
+          "img": "costume_C031_back.webp",
+          "thumb": "costume_C031_back.jpg"
+        }
+      },
+      "label": "明 · 竖领长袄·马面裙（藕粉·松绿） SHS-0031",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C032",
+      "series": "ming",
+      "code": "SHS-0032",
+      "cat": "女装",
+      "name": "明 · 交领短袄·马面裙（葱绿·缃黄）",
+      "nameJp": "明 · 交领短袄·马面裙（葱绿·缃黄）",
+      "keywords": "明 女装 a Ming-dynasty Chinese women's ensemble: a hip-length leek-green cross-collar short jacket with a white inner collar strip and pipa sleeves tapering to the cuff, worn over a floor-length pale yellow mamianqun horse-face skirt with a flat front panel, side pleats and a wide gold woven xilan band with cloud patterns near the hem",
+      "angles": {
+        "front": {
+          "img": "costume_C032_front.webp",
+          "thumb": "costume_C032_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C032_diag.webp",
+          "thumb": "costume_C032_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C032_side.webp",
+          "thumb": "costume_C032_side.jpg"
+        },
+        "back": {
+          "img": "costume_C032_back.webp",
+          "thumb": "costume_C032_back.jpg"
+        }
+      },
+      "label": "明 · 交领短袄·马面裙（葱绿·缃黄） SHS-0032",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C033",
+      "series": "ming",
+      "code": "SHS-0033",
+      "cat": "女装",
+      "name": "明 · 交领短袄·马面裙（素白·宝蓝）",
+      "nameJp": "明 · 交领短袄·马面裙（素白·宝蓝）",
+      "keywords": "明 女装 a Ming-dynasty Chinese women's ensemble: a hip-length plain white cross-collar short jacket with a white inner collar strip and pipa sleeves tapering to the cuff, worn over a floor-length royal blue mamianqun horse-face skirt with a flat front panel, side pleats and a wide gold woven xilan band with cloud patterns near the hem",
+      "angles": {
+        "front": {
+          "img": "costume_C033_front.webp",
+          "thumb": "costume_C033_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C033_diag.webp",
+          "thumb": "costume_C033_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C033_side.webp",
+          "thumb": "costume_C033_side.jpg"
+        },
+        "back": {
+          "img": "costume_C033_back.webp",
+          "thumb": "costume_C033_back.jpg"
+        }
+      },
+      "label": "明 · 交领短袄·马面裙（素白·宝蓝） SHS-0033",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C034",
+      "series": "ming",
+      "code": "SHS-0034",
+      "cat": "女装",
+      "name": "明 · 比甲·袄裙（石青·月白）",
+      "nameJp": "明 · 比甲·袄裙（石青·月白）",
+      "keywords": "明 女装 a Ming-dynasty Chinese women's ensemble: a sleeveless azurite-blue bijia long vest with a straight open front, reaching below the knee, with side slits, worn over a moon-white standing-collar jacket with long narrow sleeves and a floor-length light grey horse-face skirt with side pleats",
+      "angles": {
+        "front": {
+          "img": "costume_C034_front.webp",
+          "thumb": "costume_C034_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C034_diag.webp",
+          "thumb": "costume_C034_diag.jpg"
+        },
+        "back": {
+          "img": "costume_C034_back.webp",
+          "thumb": "costume_C034_back.jpg"
+        }
+      },
+      "label": "明 · 比甲·袄裙（石青·月白） SHS-0034",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C035",
+      "series": "ming",
+      "code": "SHS-0035",
+      "cat": "女装",
+      "name": "明 · 比甲·袄裙（青莲·桃红）",
+      "nameJp": "明 · 比甲·袄裙（青莲·桃红）",
+      "keywords": "明 女装 a Ming-dynasty Chinese women's ensemble: a sleeveless muted lotus-purple bijia long vest with a straight open front, reaching below the knee, with side slits, worn over a pale peach standing-collar jacket with long narrow sleeves and a floor-length ivory horse-face skirt with side pleats",
+      "angles": {
+        "front": {
+          "img": "costume_C035_front.webp",
+          "thumb": "costume_C035_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C035_diag.webp",
+          "thumb": "costume_C035_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C035_side.webp",
+          "thumb": "costume_C035_side.jpg"
+        },
+        "back": {
+          "img": "costume_C035_back.webp",
+          "thumb": "costume_C035_back.jpg"
+        }
+      },
+      "label": "明 · 比甲·袄裙（青莲·桃红） SHS-0035",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C036",
+      "series": "ming",
+      "code": "SHS-0036",
+      "cat": "男装",
+      "name": "明 · 道袍（宝蓝）",
+      "nameJp": "明 · 道袍（宝蓝）",
+      "keywords": "明 男装 a Ming-dynasty Chinese men's daopao: a long royal blue cross-collar robe to the ankle with a white inner collar strip, very wide sleeves narrowing at the cuffs, hidden side panels (anbai) folded inside the side slits, a narrow black silk cord belt, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C036_front.webp",
+          "thumb": "costume_C036_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C036_diag.webp",
+          "thumb": "costume_C036_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C036_side.webp",
+          "thumb": "costume_C036_side.jpg"
+        },
+        "back": {
+          "img": "costume_C036_back.webp",
+          "thumb": "costume_C036_back.jpg"
+        }
+      },
+      "label": "明 · 道袍（宝蓝） SHS-0036",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C037",
+      "series": "ming",
+      "code": "SHS-0037",
+      "cat": "男装",
+      "name": "明 · 道袍（驼色）",
+      "nameJp": "明 · 道袍（驼色）",
+      "keywords": "明 男装 a Ming-dynasty Chinese men's daopao: a long light camel cross-collar robe to the ankle with a white inner collar strip, very wide sleeves narrowing at the cuffs, hidden side panels (anbai) folded inside the side slits, a narrow dark brown silk cord belt, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C037_front.webp",
+          "thumb": "costume_C037_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C037_diag.webp",
+          "thumb": "costume_C037_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C037_side.webp",
+          "thumb": "costume_C037_side.jpg"
+        },
+        "back": {
+          "img": "costume_C037_back.webp",
+          "thumb": "costume_C037_back.jpg"
+        }
+      },
+      "label": "明 · 道袍（驼色） SHS-0037",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C038",
+      "series": "ming",
+      "code": "SHS-0038",
+      "cat": "男装",
+      "name": "明 · 曳撒（大红）",
+      "nameJp": "明 · 曳撒（大红）",
+      "keywords": "明 男装 a Ming-dynasty Chinese men's yesa: a scarlet cross-collar robe whose upper body and lower skirt are cut separately and joined at the waist, the front skirt split into a flat centre panel with pleats on both sides, the back skirt pleated all around, narrow sleeves, a gold band at the waist seam, and black boots",
+      "angles": {
+        "front": {
+          "img": "costume_C038_front.webp",
+          "thumb": "costume_C038_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C038_diag.webp",
+          "thumb": "costume_C038_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C038_side.webp",
+          "thumb": "costume_C038_side.jpg"
+        },
+        "back": {
+          "img": "costume_C038_back.webp",
+          "thumb": "costume_C038_back.jpg"
+        }
+      },
+      "label": "明 · 曳撒（大红） SHS-0038",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C039",
+      "series": "ming",
+      "code": "SHS-0039",
+      "cat": "男装",
+      "name": "明 · 曳撒（墨绿）",
+      "nameJp": "明 · 曳撒（墨绿）",
+      "keywords": "明 男装 a Ming-dynasty Chinese men's yesa: a dark green cross-collar robe whose upper body and lower skirt are cut separately and joined at the waist, the front skirt split into a flat centre panel with pleats on both sides, the back skirt pleated all around, narrow sleeves, a gold band at the waist seam, and black boots",
+      "angles": {
+        "front": {
+          "img": "costume_C039_front.webp",
+          "thumb": "costume_C039_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C039_diag.webp",
+          "thumb": "costume_C039_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C039_side.webp",
+          "thumb": "costume_C039_side.jpg"
+        },
+        "back": {
+          "img": "costume_C039_back.webp",
+          "thumb": "costume_C039_back.jpg"
+        }
+      },
+      "label": "明 · 曳撒（墨绿） SHS-0039",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C040",
+      "series": "ming",
+      "code": "SHS-0040",
+      "cat": "男装",
+      "name": "明 · 圆领补服（绯色）",
+      "nameJp": "明 · 圆领补服（绯色）",
+      "keywords": "明 男装 a Ming-dynasty Chinese official's round-collar robe: a crimson-red robe to the ankle with a round collar, very wide sleeves, a square embroidered badge on the chest showing a crane among clouds and waves, a stiff hoop belt with jade plaques sitting loosely around the waist, and black boots",
+      "angles": {
+        "front": {
+          "img": "costume_C040_front.webp",
+          "thumb": "costume_C040_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C040_diag.webp",
+          "thumb": "costume_C040_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C040_side.webp",
+          "thumb": "costume_C040_side.jpg"
+        },
+        "back": {
+          "img": "costume_C040_back.webp",
+          "thumb": "costume_C040_back.jpg"
+        }
+      },
+      "label": "明 · 圆领补服（绯色） SHS-0040",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C041",
+      "series": "ming",
+      "code": "SHS-0041",
+      "cat": "男装",
+      "name": "明 · 圆领补服（青色）",
+      "nameJp": "明 · 圆领补服（青色）",
+      "keywords": "明 男装 a Ming-dynasty Chinese official's round-collar robe: a deep blue robe to the ankle with a round collar, very wide sleeves, a square embroidered badge on the chest showing a crane among clouds and waves, a stiff hoop belt with jade plaques sitting loosely around the waist, and black boots",
+      "angles": {
+        "front": {
+          "img": "costume_C041_front.webp",
+          "thumb": "costume_C041_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C041_diag.webp",
+          "thumb": "costume_C041_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C041_side.webp",
+          "thumb": "costume_C041_side.jpg"
+        },
+        "back": {
+          "img": "costume_C041_back.webp",
+          "thumb": "costume_C041_back.jpg"
+        }
+      },
+      "label": "明 · 圆领补服（青色） SHS-0041",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C042",
+      "series": "ming",
+      "code": "SHS-0042",
+      "cat": "女装",
+      "name": "明 · 披风（玉色）",
+      "nameJp": "明 · 披风（玉色）",
+      "keywords": "明 女装 a Ming-dynasty Chinese pifeng overcoat: a pale jade-green with small woven cloud pattern open-front coat with a short straight collar band, a single pair of gold metal buttons at the chest, wide sleeves, long side slits, length to mid-calf, worn over a ivory long skirt",
+      "angles": {
+        "front": {
+          "img": "costume_C042_front.webp",
+          "thumb": "costume_C042_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C042_diag.webp",
+          "thumb": "costume_C042_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C042_side.webp",
+          "thumb": "costume_C042_side.jpg"
+        },
+        "back": {
+          "img": "costume_C042_back.webp",
+          "thumb": "costume_C042_back.jpg"
+        }
+      },
+      "label": "明 · 披风（玉色） SHS-0042",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C043",
+      "series": "ming",
+      "code": "SHS-0043",
+      "cat": "女装",
+      "name": "明 · 披风（绛紫）",
+      "nameJp": "明 · 披风（绛紫）",
+      "keywords": "明 女装 a Ming-dynasty Chinese pifeng overcoat: a deep plum open-front coat with a short straight collar band, a single pair of gold metal buttons at the chest, wide sleeves, long side slits, length to mid-calf, worn over a pale pink long skirt",
+      "angles": {
+        "front": {
+          "img": "costume_C043_front.webp",
+          "thumb": "costume_C043_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C043_diag.webp",
+          "thumb": "costume_C043_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C043_side.webp",
+          "thumb": "costume_C043_side.jpg"
+        },
+        "back": {
+          "img": "costume_C043_back.webp",
+          "thumb": "costume_C043_back.jpg"
+        }
+      },
+      "label": "明 · 披风（绛紫） SHS-0043",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C044",
+      "series": "qing",
+      "code": "SHS-0044",
+      "cat": "女装",
+      "name": "清 · 氅衣（雪青）",
+      "nameJp": "清 · 氅衣（雪青）",
+      "keywords": "清 女装 a late-Qing Manchu women's changyi: a straight-cut lilac silk with small woven flowers robe to the floor with a round neck and a curved dajin front opening running from the neck across to the wearer's right underarm and down the side, wide sleeves with broad contrasting black and gold cuffs, very wide layered decorative borders in black and gold edging the neck, opening, slits and hem, and tall ruyi-shaped side slits",
+      "angles": {
+        "front": {
+          "img": "costume_C044_front.webp",
+          "thumb": "costume_C044_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C044_diag.webp",
+          "thumb": "costume_C044_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C044_side.webp",
+          "thumb": "costume_C044_side.jpg"
+        },
+        "back": {
+          "img": "costume_C044_back.webp",
+          "thumb": "costume_C044_back.jpg"
+        }
+      },
+      "label": "清 · 氅衣（雪青） SHS-0044",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C045",
+      "series": "qing",
+      "code": "SHS-0045",
+      "cat": "女装",
+      "name": "清 · 氅衣（桃红）",
+      "nameJp": "清 · 氅衣（桃红）",
+      "keywords": "清 女装 a late-Qing Manchu women's changyi: a straight-cut peach-pink silk robe to the floor with a round neck and a curved dajin front opening running from the neck across to the wearer's right underarm and down the side, wide sleeves with broad contrasting deep blue and white cuffs, very wide layered decorative borders in deep blue and white edging the neck, opening, slits and hem, and tall ruyi-shaped side slits",
+      "angles": {
+        "front": {
+          "img": "costume_C045_front.webp",
+          "thumb": "costume_C045_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C045_diag.webp",
+          "thumb": "costume_C045_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C045_side.webp",
+          "thumb": "costume_C045_side.jpg"
+        },
+        "back": {
+          "img": "costume_C045_back.webp",
+          "thumb": "costume_C045_back.jpg"
+        }
+      },
+      "label": "清 · 氅衣（桃红） SHS-0045",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C046",
+      "series": "qing",
+      "code": "SHS-0046",
+      "cat": "男装",
+      "name": "清 · 长袍马褂（宝蓝·玄）",
+      "nameJp": "清 · 长袍马褂（宝蓝·玄）",
+      "keywords": "清 男装 a late-Qing Chinese men's ensemble: a royal blue standing-collar changpao robe to the ankle with a curved opening to the wearer's right underarm and side slits, worn under a hip-length black magua jacket with a straight centre-front opening and five knotted cloth buttons, wide short sleeves, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C046_front.webp",
+          "thumb": "costume_C046_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C046_diag.webp",
+          "thumb": "costume_C046_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C046_side.webp",
+          "thumb": "costume_C046_side.jpg"
+        },
+        "back": {
+          "img": "costume_C046_back.webp",
+          "thumb": "costume_C046_back.jpg"
+        }
+      },
+      "label": "清 · 长袍马褂（宝蓝·玄） SHS-0046",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C047",
+      "series": "qing",
+      "code": "SHS-0047",
+      "cat": "男装",
+      "name": "清 · 长袍马褂（灰·藏青）",
+      "nameJp": "清 · 长袍马褂（灰·藏青）",
+      "keywords": "清 男装 a late-Qing Chinese men's ensemble: a light grey standing-collar changpao robe to the ankle with a curved opening to the wearer's right underarm and side slits, worn under a hip-length navy magua jacket with a straight centre-front opening and five knotted cloth buttons, wide short sleeves, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C047_front.webp",
+          "thumb": "costume_C047_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C047_diag.webp",
+          "thumb": "costume_C047_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C047_side.webp",
+          "thumb": "costume_C047_side.jpg"
+        },
+        "back": {
+          "img": "costume_C047_back.webp",
+          "thumb": "costume_C047_back.jpg"
+        }
+      },
+      "label": "清 · 长袍马褂（灰·藏青） SHS-0047",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C048",
+      "series": "qing",
+      "code": "SHS-0048",
+      "cat": "女装",
+      "name": "清 · 汉女袄裙（粉·玄裙）",
+      "nameJp": "清 · 汉女袄裙（粉·玄裙）",
+      "keywords": "清 女装 a late-Qing Han Chinese women's ensemble: a hip-length pale pink jacket with a low standing collar and a curved dajin opening to the wearer's right underarm, wide sleeves with broad embroidered blue borders, worn over a floor-length black horse-face skirt with a flat front panel, side pleats and an embroidered panel at the front",
+      "angles": {
+        "front": {
+          "img": "costume_C048_front.webp",
+          "thumb": "costume_C048_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C048_diag.webp",
+          "thumb": "costume_C048_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C048_side.webp",
+          "thumb": "costume_C048_side.jpg"
+        },
+        "back": {
+          "img": "costume_C048_back.webp",
+          "thumb": "costume_C048_back.jpg"
+        }
+      },
+      "label": "清 · 汉女袄裙（粉·玄裙） SHS-0048",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C049",
+      "series": "qing",
+      "code": "SHS-0049",
+      "cat": "女装",
+      "name": "清 · 汉女袄裙（湖蓝·红裙）",
+      "nameJp": "清 · 汉女袄裙（湖蓝·红裙）",
+      "keywords": "清 女装 a late-Qing Han Chinese women's ensemble: a hip-length lake-blue jacket with a low standing collar and a curved dajin opening to the wearer's right underarm, wide sleeves with broad embroidered white borders, worn over a floor-length red horse-face skirt with a flat front panel, side pleats and an embroidered panel at the front",
+      "angles": {
+        "front": {
+          "img": "costume_C049_front.webp",
+          "thumb": "costume_C049_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C049_diag.webp",
+          "thumb": "costume_C049_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C049_side.webp",
+          "thumb": "costume_C049_side.jpg"
+        },
+        "back": {
+          "img": "costume_C049_back.webp",
+          "thumb": "costume_C049_back.jpg"
+        }
+      },
+      "label": "清 · 汉女袄裙（湖蓝·红裙） SHS-0049",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C050",
+      "series": "republic",
+      "code": "SHS-0050",
+      "cat": "女装",
+      "name": "民国 · 倒大袖旗袍（阴丹士林蓝）",
+      "nameJp": "民国 · 倒大袖旗袍（阴丹士林蓝）",
+      "keywords": "民国 女装 a 1920s Chinese women's qipao: a straight, loose-cut indanthrene blue cotton dress to the mid-calf with a low standing collar, a curved opening from the collar to the wearer's right underarm fastened with cloth frog buttons, elbow-length bell-shaped trumpet sleeves widening at the end, and thin white piping",
+      "angles": {
+        "front": {
+          "img": "costume_C050_front.webp",
+          "thumb": "costume_C050_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C050_diag.webp",
+          "thumb": "costume_C050_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C050_side.webp",
+          "thumb": "costume_C050_side.jpg"
+        },
+        "back": {
+          "img": "costume_C050_back.webp",
+          "thumb": "costume_C050_back.jpg"
+        }
+      },
+      "label": "民国 · 倒大袖旗袍（阴丹士林蓝） SHS-0050",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C051",
+      "series": "republic",
+      "code": "SHS-0051",
+      "cat": "女装",
+      "name": "民国 · 倒大袖旗袍（米色碎花）",
+      "nameJp": "民国 · 倒大袖旗袍（米色碎花）",
+      "keywords": "民国 女装 a 1920s Chinese women's qipao: a straight, loose-cut cream cotton with small blue floral print dress to the mid-calf with a low standing collar, a curved opening from the collar to the wearer's right underarm fastened with cloth frog buttons, elbow-length bell-shaped trumpet sleeves widening at the end, and thin blue piping",
+      "angles": {
+        "front": {
+          "img": "costume_C051_front.webp",
+          "thumb": "costume_C051_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C051_diag.webp",
+          "thumb": "costume_C051_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C051_side.webp",
+          "thumb": "costume_C051_side.jpg"
+        },
+        "back": {
+          "img": "costume_C051_back.webp",
+          "thumb": "costume_C051_back.jpg"
+        }
+      },
+      "label": "民国 · 倒大袖旗袍（米色碎花） SHS-0051",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C052",
+      "series": "republic",
+      "code": "SHS-0052",
+      "cat": "女装",
+      "name": "民国 · 改良旗袍（孔雀蓝）",
+      "nameJp": "民国 · 改良旗袍（孔雀蓝）",
+      "keywords": "民国 女装 a 1930s Chinese women's qipao in dark teal silk: a standing mandarin collar, a diagonal opening from the collar across to the right underarm fastened with black knotted frog buttons, fitted silhouette, short cap sleeves, calf length, side slits whose tops reach the knee line, thin black piping along the collar, opening and hem",
+      "angles": {
+        "front": {
+          "img": "costume_C052_front.webp",
+          "thumb": "costume_C052_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C052_diag.webp",
+          "thumb": "costume_C052_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C052_side.webp",
+          "thumb": "costume_C052_side.jpg"
+        },
+        "back": {
+          "img": "costume_C052_back.webp",
+          "thumb": "costume_C052_back.jpg"
+        }
+      },
+      "label": "民国 · 改良旗袍（孔雀蓝） SHS-0052",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C053",
+      "series": "republic",
+      "code": "SHS-0053",
+      "cat": "女装",
+      "name": "民国 · 改良旗袍（酒红）",
+      "nameJp": "民国 · 改良旗袍（酒红）",
+      "keywords": "民国 女装 a 1930s Chinese women's qipao in wine-red with small woven pattern silk: a standing mandarin collar, a diagonal opening from the collar across to the right underarm fastened with gold knotted frog buttons, fitted silhouette, short cap sleeves, calf length, side slits whose tops reach the knee line, thin gold piping along the collar, opening and hem",
+      "angles": {
+        "front": {
+          "img": "costume_C053_front.webp",
+          "thumb": "costume_C053_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C053_diag.webp",
+          "thumb": "costume_C053_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C053_side.webp",
+          "thumb": "costume_C053_side.jpg"
+        },
+        "back": {
+          "img": "costume_C053_back.webp",
+          "thumb": "costume_C053_back.jpg"
+        }
+      },
+      "label": "民国 · 改良旗袍（酒红） SHS-0053",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C054",
+      "series": "republic",
+      "code": "SHS-0054",
+      "cat": "男装",
+      "name": "民国 · 长衫（灰布）",
+      "nameJp": "民国 · 长衫（灰布）",
+      "keywords": "民国 男装 a Republican-era Chinese men's changshan: a plain mid-grey cotton long gown to the ankle with a standing collar, a curved opening from the collar to the wearer's right underarm fastened with cloth knot buttons, long straight sleeves with turned-back white cuffs, side slits, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C054_front.webp",
+          "thumb": "costume_C054_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C054_diag.webp",
+          "thumb": "costume_C054_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C054_side.webp",
+          "thumb": "costume_C054_side.jpg"
+        },
+        "back": {
+          "img": "costume_C054_back.webp",
+          "thumb": "costume_C054_back.jpg"
+        }
+      },
+      "label": "民国 · 长衫（灰布） SHS-0054",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C055",
+      "series": "republic",
+      "code": "SHS-0055",
+      "cat": "男装",
+      "name": "民国 · 长衫（藏青）",
+      "nameJp": "民国 · 长衫（藏青）",
+      "keywords": "民国 男装 a Republican-era Chinese men's changshan: a plain navy silk long gown to the ankle with a standing collar, a curved opening from the collar to the wearer's right underarm fastened with cloth knot buttons, long straight sleeves with turned-back white cuffs, side slits, and black cloth shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C055_front.webp",
+          "thumb": "costume_C055_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C055_diag.webp",
+          "thumb": "costume_C055_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C055_side.webp",
+          "thumb": "costume_C055_side.jpg"
+        },
+        "back": {
+          "img": "costume_C055_back.webp",
+          "thumb": "costume_C055_back.jpg"
+        }
+      },
+      "label": "民国 · 长衫（藏青） SHS-0055",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C056",
+      "series": "republic",
+      "code": "SHS-0056",
+      "cat": "男装",
+      "name": "民国 · 中山装（灰）",
+      "nameJp": "民国 · 中山装（灰）",
+      "keywords": "民国 男装 a Chinese men's Zhongshan suit: a mid-grey wool jacket with a turn-down collar closed at the neck, five front buttons, four patch pockets with buttoned flaps (two chest, two lower), three-button cuffs, matching straight trousers, and black leather shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C056_front.webp",
+          "thumb": "costume_C056_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C056_diag.webp",
+          "thumb": "costume_C056_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C056_side.webp",
+          "thumb": "costume_C056_side.jpg"
+        },
+        "back": {
+          "img": "costume_C056_back.webp",
+          "thumb": "costume_C056_back.jpg"
+        }
+      },
+      "label": "民国 · 中山装（灰） SHS-0056",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C057",
+      "series": "republic",
+      "code": "SHS-0057",
+      "cat": "男装",
+      "name": "民国 · 中山装（藏青）",
+      "nameJp": "民国 · 中山装（藏青）",
+      "keywords": "民国 男装 a Chinese men's Zhongshan suit: a navy-blue wool jacket with a turn-down collar closed at the neck, five front buttons, four patch pockets with buttoned flaps (two chest, two lower), three-button cuffs, matching straight trousers, and black leather shoes",
+      "angles": {
+        "front": {
+          "img": "costume_C057_front.webp",
+          "thumb": "costume_C057_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C057_diag.webp",
+          "thumb": "costume_C057_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C057_side.webp",
+          "thumb": "costume_C057_side.jpg"
+        },
+        "back": {
+          "img": "costume_C057_back.webp",
+          "thumb": "costume_C057_back.jpg"
+        }
+      },
+      "label": "民国 · 中山装（藏青） SHS-0057",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C058",
+      "series": "wedding",
+      "code": "SHS-0058",
+      "cat": "女装",
+      "name": "婚服 · 明制婚服（大红）",
+      "nameJp": "婚服 · 明制婚服（大红）",
+      "keywords": "婚服 女装 a Ming-style Chinese bridal ensemble: a deep red silk daxiu shan robe with very wide sleeves and a round collar, a long gold-embroidered xiapei stole hanging from the shoulders straight down the front of the chest in two parallel bands ending in a gold pendant, worn over a red horse-face skirt with a flat front panel, side pleats and a wide gold cloud band; no headdress",
+      "angles": {
+        "front": {
+          "img": "costume_C058_front.webp",
+          "thumb": "costume_C058_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C058_diag.webp",
+          "thumb": "costume_C058_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C058_side.webp",
+          "thumb": "costume_C058_side.jpg"
+        },
+        "back": {
+          "img": "costume_C058_back.webp",
+          "thumb": "costume_C058_back.jpg"
+        }
+      },
+      "label": "婚服 · 明制婚服（大红） SHS-0058",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C059",
+      "series": "wedding",
+      "code": "SHS-0059",
+      "cat": "女装",
+      "name": "婚服 · 唐制婚服（青绿）",
+      "nameJp": "婚服 · 唐制婚服（青绿）",
+      "keywords": "婚服 女装 a Tang-style Chinese bridal chaidian liyi ensemble: a deep blue-green wide-sleeved outer robe with a cross collar, worn over layered long skirts in red and dark green reaching the floor with a long train, a wide gold sash high on the chest with long hanging ribbons, and a long sheer pibo shawl over the arms; no headdress",
+      "angles": {
+        "front": {
+          "img": "costume_C059_front.webp",
+          "thumb": "costume_C059_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C059_diag.webp",
+          "thumb": "costume_C059_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C059_side.webp",
+          "thumb": "costume_C059_side.jpg"
+        },
+        "back": {
+          "img": "costume_C059_back.webp",
+          "thumb": "costume_C059_back.jpg"
+        }
+      },
+      "label": "婚服 · 唐制婚服（青绿） SHS-0059",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    },
+    {
+      "no": "shisei-C060",
+      "series": "wedding",
+      "code": "SHS-0060",
+      "cat": "男装",
+      "name": "婚服 · 明制男婚服（大红）",
+      "nameJp": "婚服 · 明制男婚服（大红）",
+      "keywords": "婚服 男装 a Ming-style Chinese groom's robe: a scarlet silk round-collar robe to the ankle with wide sleeves, a square gold-embroidered badge on the chest, a stiff hoop belt with gold plaques sitting loosely around the waist, and black boots; no hat",
+      "angles": {
+        "front": {
+          "img": "costume_C060_front.webp",
+          "thumb": "costume_C060_front.jpg"
+        },
+        "diag": {
+          "img": "costume_C060_diag.webp",
+          "thumb": "costume_C060_diag.jpg"
+        },
+        "side": {
+          "img": "costume_C060_side.webp",
+          "thumb": "costume_C060_side.jpg"
+        },
+        "back": {
+          "img": "costume_C060_back.webp",
+          "thumb": "costume_C060_back.jpg"
+        }
+      },
+      "label": "婚服 · 明制男婚服（大红） SHS-0060",
+      "source": "Shisei · wquguru",
+      "sourceUrl": "https://github.com/wquguru/shisei"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
 const NODE_NAME = "GuliPosePicker";
+const SOURCE_URL = "https://ai-pose-gallery.pages.dev/";
 // 画廊高度不写死：跟随节点高度（用户拉多高，画廊就多高）。
 // 这三个常量用来算「除画廊以外占掉多少」，实测口径见 AGENTS.md：
 // 固定选中 696 = 586 画廊 + 110 外框，其中 110 = 38（标题栏+内边距）+ 3 行 × 24。
@@ -73,7 +74,7 @@ const CSS = `
 .gp-cell:hover{border-color:var(--gp-ac)}
 .gp-cell[data-on="1"]{border-color:var(--gp-ac);box-shadow:0 0 0 2px rgba(79,140,255,.4)}
 .gp-foot{flex:0 0 auto;display:flex;justify-content:space-between;gap:8px;color:var(--gp-dim);font-size:11px}
-.gp-promo{flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;gap:3px;
+.gp-promo{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:3px;
   font-size:11px;line-height:1.1;color:var(--gp-fg);opacity:.55;padding:0 2px 1px;transition:opacity .12s}
 .gp-promo:hover{opacity:.95}
 .gp-promo a{color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px dotted transparent;
@@ -192,6 +193,8 @@ function setup(node) {
 		<div class="gp-grid"></div>
 		<div class="gp-foot"><span class="gp-count"></span><span class="gp-hint"></span></div>
 		<div class="gp-promo">
+			<a class="gp-source-link" href="${SOURCE_URL}" target="_blank" rel="noopener noreferrer"
+				title="原项目地址：${SOURCE_URL}；可在原项目查看并自行下载素材">原项目素材 ↗</a>
 			<span>需要画布整理 / 提示词增强？</span>
 			<a class="gp-promo-link" href="https://github.com/guliacer/ComfyUI-GuliNodes"
 				target="_blank" rel="noopener noreferrer"
@@ -1057,10 +1060,13 @@ function setup(node) {
 		}, 130);
 	};
 
-	// 推荐链接：拦住冒泡，否则按下时会顺手把节点拖走
+	// 底部外链：阻止按下时拖动画布节点。
+	const sourceLink = root.querySelector(".gp-source-link");
 	const promoLink = root.querySelector(".gp-promo-link");
-	for (const ev of ["pointerdown", "mousedown", "click"]) {
-		promoLink.addEventListener(ev, (e) => e.stopPropagation());
+	for (const link of [sourceLink, promoLink]) {
+		for (const ev of ["pointerdown", "mousedown", "click"]) {
+			link?.addEventListener(ev, (e) => e.stopPropagation());
+		}
 	}
 
 	// 执行后把真正抽到的姿态同步到画廊，并写回 pose 下拉，切回固定选中时还能保留

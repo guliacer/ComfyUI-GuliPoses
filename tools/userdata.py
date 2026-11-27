@@ -1,6 +1,6 @@
 """用户素材（自己导入的图 / 自己丢的原始图）的查看、迁移与备份。
 
-节点的内置图库（`poses/img`、`garment/img`、`faces/img`）随仓库分发，升级时被覆盖是正常的。
+节点的内置图库（`poses/img`、`garment/img`、`faces/img`、`shisei/img`）随仓库分发；在线图库 `anime_costume/` 与 `charadb/` 只分发索引，不分发原图，升级时被覆盖是正常的。
 **用户自己放的东西**从 v1.2.2 起全部落在插件目录外面：
 
     ComfyUI/user/default/guliposes/<lib>/custom/    节点里点「导入」落盘的图 + meta.json
