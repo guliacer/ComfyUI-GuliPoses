@@ -40,6 +40,8 @@
 | 二次元动作 | [CharaDB](https://charadb-2fi.pages.dev/) · Taki | 用户下载图中文适配；同一动作的视角合并 |
 
 
+分类菜单排序适配自 [ComfyUI-GuliNodes](https://github.com/guliacer/ComfyUI-GuliNodes) 的节点分类置顶实现；仅调整添加节点窗口的分类分支顺序，独立安装也可使用。
+
 > 自己导入的图存在 `ComfyUI/user/default/guliposes/`，不在插件目录里，升级不会丢。
 
 [English](README_EN.md) · 中文
@@ -54,6 +56,7 @@
 | 三种取图 | 固定选中精确复现，全库随机抽卡，范围内随机只在小范围里抽 |
 | 随机看得见结果 | 执行后自动跳到真正抽中的姿态，满意就点缩略图锁定，不用记种子 |
 | 导入自己的图 | 点「导入」、拖进面板或 `Ctrl+V`，可自定义名称 / 分类 / 视角 |
+| 节点分类前移 | 添加节点窗口中 GuliPoses 默认紧随 GuliNodes；未安装 GuliNodes 时排在分类首位，可在「GuliPoses → 节点菜单 → 节点分类置顶」关闭 |
 | 全中文 · 零依赖 | 参数、输出、分类、姿势名全中文；只用 ComfyUI 自带的 PIL / numpy / torch |
 
 ---
@@ -356,6 +359,11 @@ cd ComfyUI/custom_nodes && git clone https://github.com/guliacer/ComfyUI-GuliNod
 ---
 
 ## 更新记录
+
+### 未发布 — 2026-11-30
+
+- 添加节点窗口默认将 GuliPoses 分类放到 GuliNodes 后面；没有 GuliNodes 时放到分类首位。
+- 新增「GuliPoses → 节点菜单 → 节点分类置顶」开关，关闭立即恢复；保留最相关入口、搜索相关性、节点参数和旧工作流。
 
 ### v1.2.8 — 2026-11-27
 

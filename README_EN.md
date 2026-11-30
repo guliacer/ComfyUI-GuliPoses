@@ -40,6 +40,8 @@ Original gallery author: **ギア** ([@giaaibusi](https://x.com/giaaibusi)), cre
 | CharaDB poses | [CharaDB](https://charadb-2fi.pages.dev/) · Taki | User downloads are adapted to Chinese; views of one action are grouped |
 
 
+Category ordering is adapted from the node-category priority extension in [ComfyUI-GuliNodes](https://github.com/guliacer/ComfyUI-GuliNodes). It only reorders category branches in Add Node and also works when installed on its own.
+
 > Your imported images live in `ComfyUI/user/default/guliposes/`, outside the plugin folder — upgrades never touch them.
 
 中文 · English
@@ -54,6 +56,7 @@ Original gallery author: **ギア** ([@giaaibusi](https://x.com/giaaibusi)), cre
 | Three picking modes | Fixed pick for exact reproduction, library-wide random, range random |
 | Random results are visible | The node jumps to what it actually picked; click a thumbnail to lock it, no seeds |
 | Import your own images | Button, drag-and-drop, or `Ctrl+V`; set name / category / angle |
+| Category priority | GuliPoses follows GuliNodes in Add Node by default; first category when GuliNodes is absent. Disable under GuliPoses → 节点菜单 → 节点分类置顶 |
 | Chinese UI, zero deps | Only ComfyUI's bundled PIL / numpy / torch |
 
 ---
@@ -351,6 +354,11 @@ Look for the **GG** or **GuliNodes** category in the right-click menu (this plug
 ---
 
 ## Changelog
+
+### Unreleased — 2026-11-30
+
+- Add Node places GuliPoses immediately after GuliNodes by default, or first when GuliNodes is absent.
+- Added GuliPoses → 节点菜单 → 节点分类置顶; disabling immediately restores category order. Most Relevant, search relevance, node inputs, and existing workflows are preserved.
 
 ### v1.2.8 — 2026-11-27
 
